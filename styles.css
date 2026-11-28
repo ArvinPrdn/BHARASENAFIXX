@@ -230,6 +230,7 @@ img { max-width: 100%; }
 .event-ticket strong { font: 500 19px/1.2 var(--display); }
 .event-ticket strong em { font-style: normal; }
 .event-ticket > span:last-child { color: var(--muted); font-size: 13px; }
+.ticket-address-hint { display: none; }
 .hero-scroll { margin-top: auto; padding-top: 38px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-decoration: none; }
 .hero-scroll span { margin-left: 8px; color: var(--champagne); }
 .hero-bottom { position: absolute; z-index: 5; left: 3.8vw; right: 3.8vw; bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; color: var(--champagne); font-size: 12px; letter-spacing: .06em; }
@@ -1330,6 +1331,9 @@ img { max-width: 100%; }
   .event-ticket .ticket-label { font-size: 10px; }
   .event-ticket strong { font-size: 15px; }
   .event-ticket > span:last-child { font-size: 11px; }
+  .ticket-place[aria-pressed="false"] .ticket-street,
+  .ticket-place[aria-pressed="false"] .ticket-address-label { display: none; }
+  .ticket-place[aria-pressed="false"] .ticket-address-hint { display: inline; text-decoration: underline; text-underline-offset: 3px; }
   .hero-scroll { padding-top: 18px; font-size: 11px; }
   .hero-bottom { bottom: 12px; left: 20px; right: 20px; font-size: 10px; }
   .hero-bottom > span:last-child { display: none; }
@@ -1738,6 +1742,15 @@ img { max-width: 100%; }
 
 .music-panel { inset: 0; margin: auto; width: min(400px, calc(100vw - 48px)); max-height: min(680px, 82dvh); }
 .music-panel::backdrop { background: rgba(10, 4, 7, .5); }
+@media (max-width: 767px) {
+  .music-panel { width: min(400px, calc(100vw - 28px)); max-height: 86dvh; padding: 14px; }
+  .music-panel .music-intro { grid-template-columns: 1fr; margin-block: 8px 12px; }
+  .music-panel .music-turntable, .music-panel .music-intro__note, .music-panel .music-track__number { display: none; }
+  .music-panel .music-intro h2 { font-size: clamp(23px, 7vw, 30px); }
+  .music-panel .music-intro h2 br { display: none; }
+  .music-panel .music-intro h2 em::before { content: ' '; }
+  .music-panel .music-track { min-height: 56px; padding: 8px; align-content: center; grid-template-columns: minmax(0, 1fr) 24px; gap: 4px; }
+}
 
 /* A theatre bill under a warm, dust-filled spotlight. */
 .performer {

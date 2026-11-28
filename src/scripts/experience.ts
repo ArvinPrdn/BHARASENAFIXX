@@ -2053,11 +2053,27 @@ function initNavigation() {
 }
 
 function initPublishedContent() {
-  if (EVENT.venue) {
-    const place = $('.ticket-place strong');
-    const note = $('.ticket-place > span:last-child');
-    if (place) place.textContent = EVENT.venue;
-    if (note) note.textContent = 'Lokasi acara';
+  const place = $('.ticket-place strong');
+  const note = $('.ticket-place > span:last-child');
+  const serverRendered = root.dataset.rendered === 'server';
+  const venue = serverRendered ? place?.textContent : EVENT.venue;
+  if (place && note && venue) {
+    const boundary = venue.indexOf(',');
+    place.textContent = venue;
+    if (!serverRendered) note.textContent = 'Lokasi acara';
+    if (boundary >= 0) {
+      const address = document.createElement('span');
+      address.className = 'ticket-street';
+      address.textContent = venue.slice(boundary);
+      place.replaceChildren(venue.slice(0, boundary), address);
+      const hint = document.createElement('span');
+      hint.className = 'ticket-address-hint';
+      hint.textContent = 'Lihat alamat lengkap';
+      const label = document.createElement('span');
+      label.className = 'ticket-address-label';
+      label.textContent = note.textContent;
+      note.replaceChildren(label, hint);
+    }
   }
   if (EVENT.artistAt && root.dataset.rendered !== 'server') {
     const artistTime = $('.mini-envelope[data-envelope="performer"] strong');
@@ -2093,7 +2109,7 @@ function init() {
   initNavigation();
   initSeal(() => {
     refreshTimeline();
-    openMusic?.();
+    if (!mobileQuery.matches) openMusic?.();
   });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
