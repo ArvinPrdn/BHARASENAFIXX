@@ -19,7 +19,7 @@ for (const activityGroup of mapContent.querySelectorAll('.event-map-activities')
   for (const button of activityButtons) {
     button.addEventListener('click', () => selectActivity(button));
   }
-  selectActivity(activityButtons[0]);
+  selectActivity(activityButtons.find((button) => button.getAttribute('aria-pressed') === 'true') ?? activityButtons[0]);
   activityGroup.hidden = false;
 }
 
