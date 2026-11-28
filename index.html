@@ -717,37 +717,55 @@
                 <button type="button" class="letter-dialog-close" aria-label="Tutup denah acara" autofocus>×</button>
               </div>
               <div class="event-map-tabs" role="tablist" aria-label="Hari acara">
-                <button id="event-map-tab-1" type="button" role="tab" aria-selected="true" aria-controls="event-map-day-1" data-date="2026-12-11"><strong>Day 1</strong><span>11 Des</span></button>
-                <button id="event-map-tab-2" type="button" role="tab" aria-selected="false" aria-controls="event-map-day-2" data-date="2026-12-12" tabindex="-1"><strong>Day 2</strong><span>12 Des</span></button>
-                <button id="event-map-tab-3" type="button" role="tab" aria-selected="false" aria-controls="event-map-day-3" data-date="2026-12-13" tabindex="-1"><strong>Day 3</strong><span>13 Des</span></button>
+                <button id="event-map-tab-1" type="button" role="tab" aria-selected="true" aria-controls="event-map-day-1" data-date="2026-12-11"><strong>Jumat</strong><span>11 Des</span></button>
+                <button id="event-map-tab-2" type="button" role="tab" aria-selected="false" aria-controls="event-map-day-2" data-date="2026-12-12" tabindex="-1"><strong>Sabtu</strong><span>12 Des</span></button>
+                <button id="event-map-tab-3" type="button" role="tab" aria-selected="false" aria-controls="event-map-day-3" data-date="2026-12-13" tabindex="-1"><strong>Minggu</strong><span>13 Des · Menyusul</span></button>
               </div>
             </header>
             <div class="letter-content letter-details">
               <section id="event-map-day-1" role="tabpanel" aria-labelledby="event-map-tab-1">
-                <article class="event-map-entry">
+                <div class="event-map-activities" role="group" aria-label="Pilih kegiatan Jumat" hidden>
+                  <button type="button" aria-pressed="true" aria-controls="map-donor">Pagi · Donor Darah</button>
+                  <button type="button" aria-pressed="false" aria-controls="map-talkshow">Malam · Talkshow</button>
+                </div>
+                <article class="event-map-entry" id="map-donor">
                   <h3>Donor Darah</h3>
                   <p>Ruang PBNK · Pagi</p>
-                  <img src="assets/denah-acara/day-1-donor-darah.svg" width="4500" height="3000" loading="lazy" decoding="async" alt="Denah Ruang PBNK dengan pintu masuk dan keluar, area registrasi, ruang tunggu, bilik pemeriksaan, dan lima bilik donor.">
+                  <button class="event-map-preview" type="button" data-enlarge-map aria-label="Perbesar denah Donor Darah">
+                    <img src="assets/denah-acara/day-1-donor-darah.svg" width="4500" height="3000" loading="lazy" decoding="async" alt="Denah Ruang PBNK dengan pintu masuk dan keluar, area registrasi, ruang tunggu, bilik pemeriksaan, dan lima bilik donor.">
+                    <span>Perbesar denah</span>
+                  </button>
                   <div class="event-map-actions">
-                    <button class="letter-action" type="button" data-enlarge-map aria-label="Perbesar denah Donor Darah">Perbesar denah</button>
                     <a class="letter-map-link" href="assets/denah-acara/day-1-donor-darah.svg" download aria-label="Unduh denah Donor Darah">Unduh denah</a>
                   </div>
                 </article>
-                <article class="event-map-entry">
+                <article class="event-map-entry" id="map-talkshow">
                   <h3>Talkshow Tiga Agama</h3>
                   <p>Lapangan Tribrata · Malam</p>
-                  <img src="assets/denah-acara/day-1-talkshow.svg" width="4500" height="3000" loading="lazy" decoding="async" alt="Denah Lapangan Tribrata yang menunjukkan panggung, pintu masuk, area VVIP, serta posisi taruna dan taruni.">
+                  <button class="event-map-preview" type="button" data-enlarge-map aria-label="Perbesar denah Talkshow Tiga Agama">
+                    <img src="assets/denah-acara/day-1-talkshow.svg" width="4500" height="3000" loading="lazy" decoding="async" alt="Denah Lapangan Tribrata yang menunjukkan panggung, pintu masuk, area VVIP, serta posisi taruna dan taruni.">
+                    <span>Perbesar denah</span>
+                  </button>
                   <div class="event-map-actions">
-                    <button class="letter-action" type="button" data-enlarge-map aria-label="Perbesar denah Talkshow Tiga Agama">Perbesar denah</button>
                     <a class="letter-map-link" href="assets/denah-acara/day-1-talkshow.svg" download aria-label="Unduh denah Talkshow Tiga Agama">Unduh denah</a>
                   </div>
                 </article>
               </section>
               <section id="event-map-day-2" role="tabpanel" aria-labelledby="event-map-tab-2" tabindex="0" hidden>
-                <p class="event-map-pending">Denah Day 2 sedang disiapkan panitia.</p>
+                <article class="event-map-entry" id="map-intimate">
+                  <h3>Intimate</h3>
+                  <p>Sabtu · Malam</p>
+                  <button class="event-map-preview" type="button" data-enlarge-map aria-label="Perbesar denah Intimate">
+                    <img src="assets/denah-acara/day-2-intimate.svg" width="1680" height="944" loading="lazy" decoding="async" alt="Denah kegiatan Intimate pada Sabtu malam.">
+                    <span>Perbesar denah</span>
+                  </button>
+                  <div class="event-map-actions">
+                    <a class="letter-map-link" href="assets/denah-acara/day-2-intimate.svg" download aria-label="Unduh denah Intimate">Unduh denah</a>
+                  </div>
+                </article>
               </section>
               <section id="event-map-day-3" role="tabpanel" aria-labelledby="event-map-tab-3" tabindex="0" hidden>
-                <p class="event-map-pending">Denah Day 3 sedang disiapkan panitia.</p>
+                <p class="event-map-pending">Denah Minggu sedang disiapkan panitia.</p>
               </section>
               <p class="letter-signoff">Dengan hangat,<br><strong>Panitia BHARASENA</strong></p>
             </div>

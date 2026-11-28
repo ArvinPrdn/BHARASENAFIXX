@@ -5,6 +5,24 @@ const mapTrigger = document.querySelector('.event-map-trigger');
 const mapContent = mapDialog.querySelector('.letter-content');
 const tabList = mapDialog.querySelector('[role="tablist"]');
 const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+for (const activityGroup of mapContent.querySelectorAll('.event-map-activities')) {
+  const activityButtons = [...activityGroup.querySelectorAll('button')];
+
+  function selectActivity(activeButton) {
+    for (const button of activityButtons) {
+      const selected = button === activeButton;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }
+
+  for (const button of activityButtons) {
+    button.addEventListener('click', () => selectActivity(button));
+  }
+  selectActivity(activityButtons[0]);
+  activityGroup.hidden = false;
+}
+
 const eventDate = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit',
 });
