@@ -1737,6 +1737,7 @@ img { max-width: 100%; }
 
 .music-panel { inset: 0; margin: auto; width: min(400px, calc(100vw - 48px)); max-height: min(680px, 82dvh); }
 .music-panel::backdrop { background: rgba(10, 4, 7, .5); }
+.music-panel:not(:popover-open) { display: none; }
 @media (max-width: 767px) {
   .music-panel { width: min(400px, calc(100vw - 28px)); max-height: 86dvh; padding: 14px; }
   .music-panel .music-intro { grid-template-columns: 1fr; margin-block: 8px 12px; }
@@ -1759,6 +1760,7 @@ img { max-width: 100%; }
   .music-track__copy small { display: none; }
   .music-player { position: sticky; bottom: -16px; z-index: 1; }
   .music-panel__foot { margin-top: 12px; line-height: 1.5; }
+  .music-panel:popover-open { display: flex; }
 }
 
 /* A theatre bill under a warm, dust-filled spotlight. */

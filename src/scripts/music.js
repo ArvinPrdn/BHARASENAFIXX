@@ -61,8 +61,9 @@ export function initMusic() {
   audio.hidden = true;
   audio.preload = 'none';
   audio.setAttribute('aria-label', 'Pemutar lagu Budi Doremi');
-  const sources = new Map();
-  let sourceCheck;
+  // Resolve the playlist directly. HEAD requests are unreliable on some
+  // mobile/CDN combinations even when the audio file itself is available.
+  const sources = new Map(tracks.map((track, index) => [index, `assets/audio/${track.file}.mp3`]));
   let selectedIndex = -1;
 
   const icons = {
@@ -174,7 +175,7 @@ export function initMusic() {
   function selectTrack(index) {
     const source = sources.get(index);
     if (!source) {
-      status.textContent = sourceCheck ? 'Memeriksa ketersediaan audio…' : 'Rekaman lagu ini belum tersedia.';
+      status.textContent = 'Rekaman lagu ini belum tersedia.';
       return;
     }
     if (index === selectedIndex) {
@@ -218,41 +219,15 @@ export function initMusic() {
     setPlaying(false);
   });
 
-  async function checkSources() {
-    await Promise.all(tracks.map(async (track, index) => {
-      if (sources.has(index)) return;
-      for (const extension of ['mp3', 'm4a', 'ogg', 'wav']) {
-        const path = `assets/audio/${track.file}.${extension}`;
-        try {
-          const response = await fetch(path, { method: 'HEAD', cache: 'no-store' });
-          if (response.ok && response.headers.get('content-type')?.startsWith('audio/')) {
-            sources.set(index, path);
-            break;
-          }
-        } catch { /* Show unavailable audio without blocking the page. */ }
-      }
-      const available = sources.has(index);
-      choices[index].setAttribute('aria-disabled', String(!available));
-      choices[index].querySelector('small').textContent = available ? track.artist : 'Audio belum tersedia';
-    }));
-    if (!sources.size) {
-      empty.querySelector('p').textContent = 'Koleksi lagu sedang disiapkan.';
-      empty.querySelector('small').textContent = 'Rekaman audio belum ditambahkan.';
-      status.textContent = 'Belum ada audio yang tersedia';
-    }
-  }
-
   stop.addEventListener('click', () => {
     const previous = selectedIndex;
     reset();
     choices[previous]?.focus();
   });
+  panel.querySelector('.music-close').addEventListener('click', () => panel.hidePopover());
   panel.addEventListener('beforetoggle', (event) => {
     const open = event.newState === 'open';
     trigger.setAttribute('aria-expanded', String(open));
-    if (open && !sourceCheck) {
-      sourceCheck = checkSources().finally(() => { sourceCheck = null; });
-    }
   });
   return () => {
     panel.showPopover();
