@@ -321,11 +321,10 @@ function initTimeline(openFinale) {
   return markDirty;
 }
 
-function initSeal(onOpened) {
+function initSeal() {
   let visited = false;
   try { visited = sessionStorage.getItem('bharasena-opened') === '1'; } catch { /* private mode */ }
   if (visited) {
-    if (!location.hash) onOpened?.();
     return;
   }
   const gate = document.createElement('div');
@@ -342,9 +341,8 @@ function initSeal(onOpened) {
       <button class="seal-hold" type="button" aria-label="Tahan untuk membuka undangan">
         <svg class="seal-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="327" stroke-dashoffset="calc(327 * (1 - var(--seal-progress, 0)))" /></svg>
         <span class="seal-wax" aria-hidden="true">B</span>
-        <span class="seal-hold__label">${reduceMotion() ? 'Buka undangan' : 'Tahan untuk membuka'}</span>
+        <span class="seal-hold__label">Tahan untuk membuka</span>
       </button>
-      <div class="seal-actions"><button type="button" class="seal-direct">Buka undangan</button></div>
     </div>`;
   document.body.append(gate);
   const oldFocus = document.activeElement;
@@ -355,7 +353,6 @@ function initSeal(onOpened) {
   document.body.style.overflow = 'hidden';
   const hold = $('.seal-hold', gate);
   const ring = $('.seal-ring circle', gate);
-  const direct = $('.seal-direct', gate);
   let holding = false;
   let holdStart = 0;
   let closing = false;
@@ -372,7 +369,6 @@ function initSeal(onOpened) {
       document.body.style.overflow = previousOverflow;
       if (oldFocus instanceof HTMLElement && oldFocus !== document.body && oldFocus.isConnected) oldFocus.focus();
       else { const main = $('main'); if (main) { main.tabIndex = -1; main.focus({ preventScroll: true }); } }
-      onOpened?.();
     }, reduceMotion() ? 120 : 520);
   }
   function stopHold() {
@@ -413,16 +409,16 @@ function initSeal(onOpened) {
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); stopHold(); }
   });
   hold.addEventListener('click', (event) => event.preventDefault());
-  direct.addEventListener('click', close);
+  hold.addEventListener('click', () => { if (reduceMotion()) close(); });
   gate.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') { event.preventDefault(); close(); return; }
     if (event.key !== 'Tab') return;
-    const options = [hold, direct].filter((node) => getComputedStyle(node).display !== 'none');
+    const options = [hold];
     const first = options[0], last = options.at(-1);
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });
-  (reduceMotion() ? direct : hold).focus();
+  hold.focus();
 }
 
 function initHero() {
@@ -1632,6 +1628,12 @@ function initMessageWall() {
     renderMessages(list?.scrollTop);
   });
   bodyInput.addEventListener('input', () => { updateCount(); requestId = null; });
+  bodyInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    event.preventDefault();
+    if (!wallEnabled || form.hasAttribute('aria-busy')) return;
+    form.requestSubmit?.();
+  });
   nameInput.addEventListener('input', () => { requestId = null; });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -2091,7 +2093,7 @@ function initPerformer() {
 
 function init() {
   initPublishedContent();
-  const refreshTimeline = initTimeline(initFinaleMotion());
+  initTimeline(initFinaleMotion());
   initHero();
   initRundown();
   initTime();
@@ -2099,14 +2101,11 @@ function init() {
   initMessageWall();
   initCard();
   initGalleryAndRain();
-  const openMusic = initMusic();
+  initMusic();
   initPerformer();
   initHeritage();
   initNavigation();
-  initSeal(() => {
-    refreshTimeline();
-    if (!mobileQuery.matches) openMusic?.();
-  });
+  initSeal();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
 else init();
