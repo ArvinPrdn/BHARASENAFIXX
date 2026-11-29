@@ -54,9 +54,9 @@ export function seed(db = openDb()) {
     maps_url: 'https://maps.app.goo.gl/XGUJMNvkwBCmNSDWA?g_st=ac',
     contact: '+62 821-5185-9028 (Humas)',
     instagram: '@asonetothelight_',
-    dress_code: '11 Des: baju muslim (muslim) atau batik/bebas rapi (nonmuslim). 12 Des pagi: atasan putih polos dan bawahan training hitam; malam: seragam PDSUS berjas Taruna Bhayangkara. 13 Des: baju prom night semi PDL. Warna tambahan, aksesori terlarang, dan contoh outfit: menyusul.',
+    dress_code: '11 Des pagi: polo resimen; malam: busana muslim atau pakaian bebas rapi. 12 Des pagi: atasan putih polos; malam: seragam PDSUS berjas. 13 Des: baju Prom Night dan semi PDL.',
     admission: 'Hadir untuk seluruh anggota SMAN 2 Taruna Bhayangkara dan tamu tertentu yang diundang. Parkir dan konsumsi tersedia.',
-    event_start_at: '2026-12-11T06:00:00+07:00', event_end_at: '2026-12-13T22:20:00+07:00', location_final: '1',
+    event_start_at: '2026-12-11T06:00:00+07:00', event_end_at: '2026-12-13T22:15:00+07:00', location_final: '1',
   };
   const insertSetting = db.prepare('INSERT OR IGNORE INTO settings (key,value) VALUES (?,?)');
   for (const [key, value] of Object.entries(settings)) insertSetting.run(key, value);
@@ -67,8 +67,8 @@ export function seed(db = openDb()) {
   insertEnvelope.run('parking', 'Denah parkir', 'Lihat denah dan jalur parkir motor serta mobil.', 0);
   if (!db.prepare('SELECT 1 FROM performers LIMIT 1').get()) {
     const addPerformer = db.prepare('INSERT INTO performers (name,photo_path,scheduled_at,is_announced) VALUES (?,?,?,1)');
-    addPerformer.run('DJ Gemoy', '', '12 Desember 2026 · 07.50–09.00');
-    addPerformer.run('Budi Doremi', '/assets/budi-doremi.jpg', '13 Desember 2026 · 21.05–22.15 WIB');
+    addPerformer.run('DJ Mareth', '/assets/dj-mareth.webp', '12 Desember 2026 · 07.55–09.00 WIB');
+    addPerformer.run('Budi Doremi', '/assets/budi-doremi.jpg', '13 Desember 2026 · 20.40–22.10 WIB');
   }
   if (!db.prepare('SELECT 1 FROM rundown LIMIT 1').get()) {
     const add = db.prepare('INSERT INTO rundown (day,start_at,end_at,title,description,is_placeholder,sort_order,session_group) VALUES (?,?,?,?,?,0,?,?)');

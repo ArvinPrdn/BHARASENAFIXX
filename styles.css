@@ -475,6 +475,15 @@ img { max-width: 100%; }
 }
 
 .programme-details { grid-area: agenda; min-width: 0; }
+.bazar-schedule { width: min(1140px, 100%); margin: 32px auto 0; padding: 14px 18px; border: 1px solid var(--rule); }
+.bazar-schedule summary { padding-block: 8px; color: var(--champagne); cursor: pointer; font: 500 1.4rem var(--display); }
+.bazar-schedule p { margin: 4px 0 12px; color: var(--muted); font-size: 14px; }
+.bazar-schedule__days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px; }
+.bazar-schedule__days h3 { margin: 8px 0 0; font: 500 1.22rem var(--display); }
+.bazar-schedule dl { margin: 0; }
+.bazar-schedule dl div { display: flex; gap: 12px; padding-block: 6px; border-top: 1px solid var(--rule); font-size: 13px; }
+.bazar-schedule dt { flex-shrink: 0; color: var(--champagne); font-variant-numeric: tabular-nums; }
+.bazar-schedule dd { margin: 0; }
 .programme-detail-toggle { display: none; }
 .programme-layout.is-interactive .programme-session > h4 {
   position: absolute;
