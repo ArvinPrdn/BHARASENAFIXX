@@ -1,22 +1,12 @@
 import { messageWallConfig, redis } from '../src/lib/message-wall.mjs';
+import { photoSource, photoIdPattern } from '../src/lib/gallery-store.mjs';
 
 const galleryCache = 'public, max-age=0, s-maxage=30';
-const galleryBlobOrigin = 'https://tykneqjpler2jxqc.public.blob.vercel-storage.com';
-const photoIdPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u;
 const imageTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 function parse(raw) {
   try { return typeof raw === 'string' ? JSON.parse(raw) : raw; }
   catch { return null; }
-}
-
-function photoSource(record) {
-  if (record?.status !== 'published' || typeof record.src !== 'string') return null;
-  try {
-    const url = new URL(record.src);
-    if (url.origin === galleryBlobOrigin && !url.username && !url.password && url.pathname.startsWith('/gallery/')) return url;
-  } catch { /* An invalid record has no public image. */ }
-  return null;
 }
 
 function json(status, data) {
@@ -46,6 +36,17 @@ async function handleGallery(request) {
   const photoId = new URL(request.url).searchParams.get('photo');
   try {
     if (photoId !== null) return await servePhoto(config, photoId);
+    if (new URL(request.url).searchParams.get('home') === '1') {
+      if (!config.readReady) return json(200, { slots: [null, null, null] });
+      const ids = await redis(config, ['HMGET', config.prefix + ':gallery:home', '1', '2', '3']);
+      const slots = await Promise.all(ids.map(async (id) => {
+        if (typeof id !== 'string' || !photoIdPattern.test(id)) return null;
+        const item = parse(await redis(config, ['GET', config.prefix + ':gallery:' + id]));
+        if (!photoSource(item) || item.id !== id) return null;
+        return { src: '/api/gallery?photo=' + id, alt: item.alt, day: item.day, title: item.title };
+      }));
+      return json(200, { slots });
+    }
     if (!config.readReady) return json(200, { gallery: [] });
     const ids = await redis(config, ['ZREVRANGE', config.prefix + ':gallery:published', 0, 99]);
     const values = ids.length ? await redis(config, ['MGET', ...ids.map((id) => config.prefix + ':gallery:' + id)]) : [];

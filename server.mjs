@@ -1,4 +1,5 @@
 import { programme } from './src/data/rundown.js';
+import galleryApi from './api/gallery.mjs';
 import { createServer } from 'node:http';
 import { sendAudio } from './src/lib/audio.mjs';
 import { messageWallConfig, notifyTelegram } from './src/lib/message-wall.mjs';
@@ -245,6 +246,15 @@ async function handle(request, response) {
     const limit = url.searchParams.get('feed') === 'all' ? -1 : 40;
     return json(response, 200, { messages: getApprovedMessages(db, limit) }, { 'Cache-Control':'public, max-age=15' });
   }
+  if (request.method === 'GET' && path === '/api/gallery') {
+    if (messageWallConfig().readReady) {
+      const result = await galleryApi.fetch(new Request(url));
+      return send(response, result.status, Buffer.from(await result.arrayBuffer()), Object.fromEntries(result.headers));
+    }
+    if (url.searchParams.has('photo')) return json(response, 404, { error: 'Foto tidak ditemukan.' });
+    const items = getPublicContent(new Date(), db).gallery;
+    return json(response, 200, url.searchParams.get('home') === '1' ? { slots: [null, null, null] } : { gallery: items });
+  }
   if (request.method === 'GET' && path.startsWith('/media/')) {
     const filename = path.slice('/media/'.length);
     const row = db.prepare('SELECT file_path FROM gallery WHERE file_path=? AND published=1').get(filename);
@@ -325,7 +335,7 @@ async function handle(request, response) {
     const assetRelative = relative(join(root, 'assets'), file);
     const publicAsset = path.startsWith('/assets/') && assetRelative && !assetRelative.startsWith('..') && !isAbsolute(assetRelative);
     const publicFile = publicAsset || path === '/styles.css' || path === '/gallery-page.css' || path === '/admin.css' || path === '/favicon.ico'
-      || path === '/src/scripts/experience.js' || path === '/src/scripts/gallery-page.js' || path === '/src/scripts/music.js' || path === '/src/scripts/heritage.js' || path === '/src/scripts/event-maps.js' || path === '/src/data/event.js' || path === '/src/data/rundown.js' || path === '/src/data/message-rules.js';
+      || path === '/src/scripts/experience.js' || path === '/src/scripts/gallery-page.js' || path === '/src/scripts/home-gallery.js' || path === '/src/scripts/music.js' || path === '/src/scripts/heritage.js' || path === '/src/scripts/event-maps.js' || path === '/src/data/event.js' || path === '/src/data/rundown.js' || path === '/src/data/message-rules.js';
     if (publicFile && !relative(root, file).startsWith('..') && existsSync(file) && (await stat(file)).isFile()) {
       const type = mime[extname(file).toLowerCase()] || 'application/octet-stream';
       if (type.startsWith('audio/')) return sendAudio(request, response, file, (await stat(file)).size, type);

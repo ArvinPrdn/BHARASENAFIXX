@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { escapeHtml } from './security.mjs';
 import { redis } from './message-wall.mjs';
+import { managePhoto, photoKeyboard, sendPhotoList } from './gallery-manage.mjs';
 
 const SESSION_TTL = 1800;
 const MAX_TEXT = 240;
@@ -60,7 +61,7 @@ async function handleText(config, message, session, fetchImpl) {
   }
   if (session.step === 'credit') {
     session.credit = text === '/skip' ? '' : text; session.step = 'review'; await saveSession(config, message.from.id, session, fetchImpl);
-    const preview = '<b>Preview foto</b>\\n\\n<b>' + escapeHtml(session.day) + '</b>\\n<b>' + escapeHtml(session.title) + '</b>\\n' + escapeHtml(session.description || 'Tanpa keterangan') + (session.credit ? '\\n\\nKredit: ' + escapeHtml(session.credit) : '');
+    const preview = '<b>Preview foto</b>\n\n<b>' + escapeHtml(session.day) + '</b>\n<b>' + escapeHtml(session.title) + '</b>\n' + escapeHtml(session.description || 'Tanpa keterangan') + (session.credit ? '\n\nKredit: ' + escapeHtml(session.credit) : '');
     return prompt(config, message.chat.id, preview, fetchImpl, { parse_mode: 'HTML', reply_markup: reviewKeyboard() });
   }
   return false;
@@ -70,8 +71,9 @@ async function handleCallback(config, callback, fetchImpl, logError) {
   if (!adminAllowed(config, callback.from?.id, chatId)) return true;
   await telegram(config, 'answerCallbackQuery', { callback_query_id: callback.id, text: 'Memproses...' }, fetchImpl).catch(() => {});
   const userId = callback.from.id;
-  const session = await getSession(config, userId, fetchImpl);
   const data = String(callback.data || '');
+  if (await managePhoto(config, callback, fetchImpl)) return true;
+  const session = await getSession(config, userId, fetchImpl);
   if (data.startsWith('gallery:day:')) {
     const day = data.slice('gallery:day:'.length);
     if (!['day-1', 'day-2', 'day-3'].includes(day) || !session) return true;
@@ -81,15 +83,15 @@ async function handleCallback(config, callback, fetchImpl, logError) {
   }
   if (!session) return true;
   if (data === 'gallery:cancel') {
-    await clearSession(config, userId);
+    await clearSession(config, userId, fetchImpl);
     await telegram(config, 'editMessageText', { chat_id: chatId, message_id: callback.message?.message_id, text: 'Upload foto dibatalkan.' }, fetchImpl).catch(() => {});
     return true;
   }
   if (data !== 'gallery:publish' && data !== 'gallery:draft') return true;
   try {
     const record = await publish(config, session, data === 'gallery:publish' ? 'published' : 'draft', fetchImpl);
-    await clearSession(config, userId);
-    await telegram(config, 'editMessageText', { chat_id: chatId, message_id: callback.message?.message_id, text: record.status === 'published' ? 'Foto sudah terbit di galeri.' : 'Foto tersimpan sebagai draft.' }, fetchImpl).catch(() => {});
+    await clearSession(config, userId, fetchImpl);
+    await telegram(config, 'editMessageText', { chat_id: chatId, message_id: callback.message?.message_id, text: (record.status === 'published' ? 'Foto sudah terbit di galeri.' : 'Foto tersimpan sebagai draft.') + '\n\nPilih Frame 1, 2, atau 3 untuk memasangnya di beranda.', reply_markup: photoKeyboard(record) }, fetchImpl).catch(() => {});
   } catch (error) {
     logError({ event: 'gallery_publish_failed', message: String(error.message || error).slice(0, 160) });
     await prompt(config, chatId, 'Foto belum berhasil disimpan: ' + String(error.message || error), fetchImpl);
@@ -98,9 +100,17 @@ async function handleCallback(config, callback, fetchImpl, logError) {
 }
 export async function handleGalleryUpdate({ config, update, fetchImpl = globalThis.fetch, logError = console.error }) {
   const callback = update?.callback_query;
-  if (callback && String(callback.data || '').startsWith('gallery:')) return handleCallback(config, callback, fetchImpl, logError).catch(() => true);
+  if (callback && String(callback.data || '').startsWith('gallery:')) {
+    try { return await handleCallback(config, callback, fetchImpl, logError); }
+    catch { logError({ event: 'gallery_admin_failed' }); await prompt(config, callback.message?.chat?.id, 'Permintaan foto belum berhasil. Coba lagi atau ketik /photos.', fetchImpl).catch(() => {}); return true; }
+  }
   const message = update?.message;
   if (!message || !adminAllowed(config, message.from?.id, message.chat?.id)) return false;
+  if (/^\/(photos|foto)(?:@[^\s]+)?(?:\s|$)/iu.test(String(message.text || ''))) {
+    try { await sendPhotoList(config, message.chat.id, fetchImpl); }
+    catch { logError({ event: 'gallery_list_failed' }); await prompt(config, message.chat.id, 'Daftar foto belum dapat dimuat. Coba lagi sebentar.', fetchImpl).catch(() => {}); }
+    return true;
+  }
   const session = await getSession(config, message.from.id, fetchImpl).catch(() => null);
   if (message.photo?.length) {
     const photo = message.photo.at(-1);

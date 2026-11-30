@@ -137,6 +137,29 @@ memuat ulang daftar tiap 30 detik. Penghapusan tidak menghentikan upload foto ya
 sedang diisi admin. Tombol halaman kedaluwarsa setelah satu jam; ketik perintah lagi
 untuk membuka daftar baru.
 
+### Mengelola foto dan tiga frame galeri beranda
+
+Ketik `/photos` (atau `/foto`) di grup admin, atau buka **Kelola foto & beranda**
+melalui `/menu`. Daftar mencakup foto terbit dan draft, lima foto per halaman.
+Tekan **Buka foto** untuk melihat judul, keterangan, status, dan posisi beranda.
+
+- **Frame 1 / Frame 2 / Frame 3** memasang foto pada bingkai yang dipilih di
+  bagian galeri landing page. Foto draft otomatis diterbitkan. Memilih frame
+  baru memindahkan foto dari frame sebelumnya; foto yang tergantikan tetap ada
+  di halaman galeri.
+- **Lepas dari beranda** mengosongkan posisi foto di beranda tanpa menghapusnya
+  dari galeri.
+- **Hapus foto**, lalu **Ya, hapus dari web**, menghapus metadata foto, indeks
+  terbit/draft, dan seluruh referensi frame dalam satu transaksi Redis. Foto
+  tidak lagi tersedia melalui API publik; file asal di Blob tetap disimpan.
+- Setelah upload baru selesai, tombol frame dan hapus juga langsung tersedia.
+
+Beranda mengambil tiga pilihan lewat `/api/gallery?home=1`; slot kosong tetap
+menampilkan bingkai awal. Beranda dan halaman galeri memperbarui foto tiap
+30 detik saat tab terlihat. Cache API berlaku 30 detik, sehingga perubahan
+biasanya terlihat dalam sekitar satu menit. Gunakan bot, Redis, Blob, dan
+webhook yang sudah tersambung; tidak perlu environment variable tambahan.
+
 Pengaturan pencarian Google untuk domain `www.bharasena.com` dan langkah verifikasi
 Search Console ada di [docs/GOOGLE_SEARCH.md](docs/GOOGLE_SEARCH.md).
 

@@ -4,6 +4,8 @@ const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const state = { items: [], filter: 'all', current: 0 };
+let feedSignature = null;
+let loadingGallery = false;
 
 const grid = $('[data-gallery-grid]');
 const filters = $('[data-gallery-filters]');
@@ -108,18 +110,33 @@ function showPhoto(index) {
 }
 
 async function loadGallery() {
+  if (loadingGallery || document.hidden) return;
+  loadingGallery = true;
+  let items;
   try {
     const response = await fetch('/api/gallery', { headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error('Konten belum tersedia');
     const payload = await response.json();
-    state.items = Array.isArray(payload.gallery) ? payload.gallery.map(safeItem).filter((item) => item.src) : [];
+    if (!Array.isArray(payload.gallery)) throw new Error('Invalid gallery');
+    items = payload.gallery.map(safeItem).filter((item) => item.src);
   } catch {
-    state.items = Array.isArray(staticGallery) ? staticGallery.map(safeItem).filter((item) => item.src) : [];
+    if (feedSignature !== null) return;
+    items = Array.isArray(staticGallery) ? staticGallery.map(safeItem).filter((item) => item.src) : [];
+  } finally { loadingGallery = false; }
+  const signature = JSON.stringify(items);
+  if (signature === feedSignature) return;
+  feedSignature = signature;
+  const currentSrc = state.items[state.current]?.src;
+  state.items = items;
+  if (dialog?.open) {
+    const next = items.findIndex((item) => item.src === currentSrc);
+    if (next < 0) dialog.close();
+    else showPhoto(next);
   }
-  if (!state.items.length && Array.isArray(staticGallery)) state.items = staticGallery.map(safeItem).filter((item) => item.src);
+  if (state.filter !== 'all' && !items.some((item) => item.day === state.filter)) state.filter = 'all';
   setCount(state.items.length);
   updateFilters();
-  render();
+  selectFilter(state.filter);
 }
 
 filters?.addEventListener('click', (event) => {
@@ -160,3 +177,6 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
 }
 reduceMotion.addEventListener?.('change', () => { if (reduceMotion.matches) document.documentElement.classList.add('reduce-motion'); });
 loadGallery();
+const refreshGallery = setInterval(loadGallery, 30_000);
+document.addEventListener('visibilitychange', loadGallery);
+addEventListener('pagehide', () => clearInterval(refreshGallery), { once: true });

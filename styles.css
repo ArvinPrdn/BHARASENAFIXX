@@ -1035,6 +1035,7 @@ img { max-width: 100%; }
   background: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(244,224,215,.24), rgba(244,224,215,.09) 52%, transparent);
   pointer-events: none;
 }
+.gallery-mat > img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
 .frame-monogram { font: 500 140px/1 var(--display); color: rgba(217,195,160,.22); }
 .gallery-frame figcaption { margin-top: 20px; color: var(--champagne); font-size: 12px; letter-spacing: .13em; text-align: center; }
 .gallery-dialog { width: fit-content; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); background: transparent; color: var(--ivory); border: 0; padding: 48px 0 0; }

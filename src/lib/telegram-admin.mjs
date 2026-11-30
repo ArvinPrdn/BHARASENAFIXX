@@ -75,13 +75,16 @@ function menuText() {
     `1. Kirim foto ke grup.\n` +
     `2. Pilih Day 1, Day 2, atau Day 3.\n` +
     `3. Isi judul, keterangan, dan kredit foto.\n` +
-    `4. Tekan <b>Terbitkan</b> atau <b>Simpan draft</b>.\n\n` +
+    `4. Tekan <b>Terbitkan</b> atau <b>Simpan draft</b>.\n` +
+    `5. Pilih <b>Frame 1, 2, atau 3</b> untuk memasang foto di beranda.\n` +
+    `Gunakan /photos untuk memilih foto lama, melepas foto beranda, atau menghapus foto dari web.\n\n` +
     `<b>📋 Perintah</b>\n` +
     `/menu — tampilkan menu ini\n` +
     `/messages — lihat semua pesan (termasuk yang ditolak)\n` +
     `/approved — lihat pesan yang tampil di web\n` +
     `/pending — lihat pesan yang menunggu\n` +
     `/stats — lihat jumlah pesan\n\n` +
+    `/photos — kelola foto galeri dan beranda\n\n` +
     `Untuk menghapus: buka pesan, tekan <b>Hapus pesan</b>, lalu konfirmasi. Pesan akan hilang dari web setelah pembaruan otomatis, biasanya maksimal satu menit.\n\n` +
     `<b>🌐 Galeri publik</b>\nhttps://www.bharasena.com/galeri`;
 }
@@ -222,6 +225,7 @@ export function createTelegramAdminHandler({ env = process.env, fetchImpl = glob
           reply_markup: { inline_keyboard: [
             [{ text: 'Semua pesan', callback_data: 'wall:list:all' }, { text: 'Tampil di web', callback_data: 'wall:list:approved' }],
             [{ text: 'Menunggu persetujuan', callback_data: 'wall:list:pending' }],
+            [{ text: 'Kelola foto & beranda', callback_data: 'gallery:list:start' }],
           ] },
         }, fetchImpl);
       } else if (command[1].toLowerCase() === 'stats') {

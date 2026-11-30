@@ -159,7 +159,7 @@ describe('Telegram message archive', () => {
     const menu = h.outgoing.at(-1)!.payload;
     expect(menu.text).toContain('/messages');
     expect(menu.text).toContain('/approved');
-    expect(buttons(menu).map((button) => button.callback_data)).toEqual(['wall:list:all', 'wall:list:approved', 'wall:list:pending']);
+    expect(buttons(menu).map((button) => button.callback_data)).toEqual(['wall:list:all', 'wall:list:approved', 'wall:list:pending', 'gallery:list:start']);
   });
 
   it('keeps commands available while an admin is uploading a gallery photo', async () => {

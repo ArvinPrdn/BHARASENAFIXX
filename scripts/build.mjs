@@ -16,6 +16,7 @@ await copy('src/experience.js', 'dist/src/experience.js');
 await copy('src/scripts/experience.js', 'dist/src/scripts/experience.js');
 await copy('src/scripts/gallery-page.js', 'dist/src/scripts/gallery-page.js');
 await copy('server.mjs', 'dist/server.mjs');
+await copy('api', 'dist/api');
 await copy('src', 'dist/src');
 await copy('db', 'dist/db');
 const pkg = JSON.parse(await readFile('package.json', 'utf8'));

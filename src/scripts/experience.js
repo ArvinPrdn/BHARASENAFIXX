@@ -4,6 +4,7 @@
 // @ts-nocheck
 import { initMusic } from './music.js';
 import { initHeritage } from './heritage.js';
+import { initHomeGallery } from './home-gallery.js';
 import { countMessageWords, MESSAGE_MAX_LENGTH, MESSAGE_MIN_WORDS } from '../data/message-rules.js';
 import {
   EVENT, rundown, envelopes, gallery,
@@ -1864,7 +1865,10 @@ function initGalleryAndRain() {
     });
   }
   const galleryItems = [];
-  if (track && dialog) {
+  function syncGalleryFrames() {
+    const previous = galleryItems[galleryIndex]?.src;
+    galleryItems.length = 0;
+    if (!track || !dialog) return;
     $$('.gallery-frame', track).forEach((frame) => {
       const image = $('img', frame);
       const src = frame.dataset.gallerySrc || image?.getAttribute('src');
@@ -1880,7 +1884,14 @@ function initGalleryAndRain() {
       }
       galleryItems.push({ src, alt: image?.alt || frame.dataset.galleryAlt || 'Dokumentasi BHARASENA', day: caption });
     });
+    if (dialog.open) {
+      const nextIndex = galleryItems.findIndex((item) => item.src === previous);
+      if (nextIndex >= 0) galleryIndex = nextIndex;
+      else dialog.close();
+    }
   }
+  syncGalleryFrames();
+  initHomeGallery(track, syncGalleryFrames);
   if (track) {
     track.addEventListener('keydown', (event) => {
       const frame = event.target.closest('[data-gallery-index]');

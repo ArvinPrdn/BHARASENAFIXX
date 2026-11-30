@@ -50,4 +50,33 @@ describe('public gallery images', () => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
     },
   );
+
+  it('returns exactly three homepage slots and omits missing or draft photos', async () => {
+    const draftId = '8b50062e-82d3-4d7e-a912-1f24c16a72ea';
+    const fetchMock = vi.fn(async (_url: string | URL | Request, options?: RequestInit) => {
+      const command = JSON.parse(String(options?.body));
+      if (command[0] === 'HMGET') return Response.json({ result: [id, null, draftId] });
+      return Response.json({ result: JSON.stringify(command[1].endsWith(draftId) ? { ...published, id: draftId, status: 'draft' } : published) });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await gallery.fetch(new Request(galleryUrl + '?home=1'));
+    expect(await response.json()).toEqual({ slots: [{ src: '/api/gallery?photo=' + id, alt: published.alt, day: published.day }, null, null] });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('does not return a stale homepage reference after a photo is deleted', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(Response.json({ result: [null, id, null] }))
+      .mockResolvedValueOnce(Response.json({ result: null }));
+    vi.stubGlobal('fetch', fetchMock);
+    expect(await (await gallery.fetch(new Request(galleryUrl + '?home=1'))).json()).toEqual({ slots: [null, null, null] });
+  });
+
+  it('does not serve deleted photos even if an old image link is used', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ result: null }));
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await gallery.fetch(new Request(galleryUrl + '?photo=' + id));
+    expect(response.status).toBe(404);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 });
