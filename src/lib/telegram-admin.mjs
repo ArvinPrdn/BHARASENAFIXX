@@ -1,8 +1,19 @@
+import { randomUUID } from 'node:crypto';
 import { escapeHtml } from './security.mjs';
 import { messageWallConfig, redis } from './message-wall.mjs';
 import { handleGalleryUpdate } from './gallery-admin.mjs';
 
 const MAX_BODY_BYTES = 32_768;
+const PAGE_SIZE = 5;
+const VALID_ID = /^[a-zA-Z0-9_-]{16,80}$/u;
+const DELETE_MESSAGE_SCRIPT = `
+local raw = redis.call('GET', KEYS[1])
+redis.call('ZREM', KEYS[2], ARGV[1])
+redis.call('ZREM', KEYS[3], ARGV[1])
+if not raw then return 0 end
+redis.call('DEL', KEYS[1])
+return 1
+`;
 const MODERATE_MESSAGE_SCRIPT = `
 local raw = redis.call('GET', KEYS[1])
 if not raw then return 0 end
@@ -43,11 +54,12 @@ function parseStored(raw) {
   try { return typeof raw === 'string' ? JSON.parse(raw) : raw; } catch { return null; }
 }
 
-function keyboard(id) {
+function keyboard(id, status = 'pending') {
+  if (status !== 'pending') return { inline_keyboard: [[{ text: '🗑 Hapus pesan', callback_data: `wall:delete:${id}` }]] };
   return { inline_keyboard: [[
     { text: '✅ Setujui', callback_data: `wall:approve:${id}` },
     { text: '❌ Tolak', callback_data: `wall:reject:${id}` },
-  ]] };
+  ], [{ text: '🗑 Hapus pesan', callback_data: `wall:delete:${id}` }]] };
 }
 
 function messageText(message, status = 'pending') {
@@ -66,9 +78,63 @@ function menuText() {
     `4. Tekan <b>Terbitkan</b> atau <b>Simpan draft</b>.\n\n` +
     `<b>📋 Perintah</b>\n` +
     `/menu — tampilkan menu ini\n` +
+    `/messages — lihat semua pesan (termasuk yang ditolak)\n` +
+    `/approved — lihat pesan yang tampil di web\n` +
     `/pending — lihat pesan yang menunggu\n` +
     `/stats — lihat jumlah pesan\n\n` +
+    `Untuk menghapus: buka pesan, tekan <b>Hapus pesan</b>, lalu konfirmasi. Pesan akan hilang dari web setelah pembaruan otomatis, biasanya maksimal satu menit.\n\n` +
     `<b>🌐 Galeri publik</b>\nhttps://www.bharasena.com/galeri`;
+}
+
+async function getMessage(config, id, fetchImpl) {
+  const message = parseStored(await redis(config, ['GET', `${config.prefix}:message:${id}`], fetchImpl));
+  return message && message.id === id && ['pending', 'approved', 'rejected'].includes(message.status) ? message : null;
+}
+
+async function sendList(config, chatId, kind, state, fetchImpl) {
+  let keys = [];
+  let nextState = null;
+  if (kind === 'all') {
+    let { cursor = '0', remaining = [] } = state;
+    keys = [...remaining];
+    // SCAN also finds old rejected messages, which have no sorted-set index.
+    // Bound work per webhook, and retain overflow because COUNT is only a hint.
+    for (let attempt = 0; keys.length < PAGE_SIZE && attempt < 3; attempt++) {
+      if (attempt === 0 && keys.length && cursor === '0') break;
+      const result = await redis(config, ['SCAN', cursor, 'MATCH', `${config.prefix}:message:*`, 'COUNT', 30], fetchImpl);
+      cursor = String(result[0]);
+      keys.push(...result[1]);
+      if (cursor === '0') break;
+    }
+    if (keys.length > PAGE_SIZE || cursor !== '0') nextState = { kind, cursor, remaining: keys.slice(PAGE_SIZE) };
+    keys = keys.slice(0, PAGE_SIZE);
+  } else {
+    // Snapshot IDs so deleting a message on one page cannot skip an item on
+    // the next page as it would with shifting sorted-set offsets.
+    const remaining = state.remaining || (await redis(config, ['ZREVRANGE', `${config.prefix}:${kind}`, 0, -1], fetchImpl))
+      .map((id) => `${config.prefix}:message:${id}`);
+    keys = remaining.slice(0, PAGE_SIZE);
+    if (remaining.length > PAGE_SIZE) nextState = { kind, remaining: remaining.slice(PAGE_SIZE) };
+  }
+  const values = keys.length ? await redis(config, ['MGET', ...keys], fetchImpl) : [];
+  const messages = values.map(parseStored).filter((item) => item && VALID_ID.test(item.id) && typeof item.body === 'string' &&
+    ['pending', 'approved', 'rejected'].includes(item.status) && (kind === 'all' || item.status === kind));
+  const labels = { pending: 'Menunggu', approved: 'Tampil di web', rejected: 'Ditolak' };
+  const titles = { all: 'Semua pesan', approved: 'Pesan yang tampil di web', pending: 'Pesan yang menunggu' };
+  let text = `<b>${titles[kind]}</b>\n\n`;
+  const rows = [];
+  messages.forEach((message, index) => {
+    text += `<b>${index + 1}. ${escapeHtml(message.nickname || 'Tamu BHARASENA')}</b> · ${labels[message.status]}\n${escapeHtml(message.body)}\n\n`;
+    rows.push([{ text: `Buka pesan ${index + 1}`, callback_data: `wall:open:${message.id}` }]);
+  });
+  if (!messages.length) text += nextState ? 'Tidak ada pesan di bagian arsip ini. Lanjutkan ke halaman berikutnya.' : 'Tidak ada pesan lagi.';
+  if (nextState) {
+    const token = randomUUID();
+    await redis(config, ['SET', `${config.prefix}:admin-page:${token}`, JSON.stringify(nextState), 'EX', 3600], fetchImpl);
+    rows.push([{ text: 'Berikutnya', callback_data: `wall:page:${token}` }]);
+  }
+  rows.push([{ text: 'Semua pesan', callback_data: 'wall:list:all' }, { text: 'Tampil di web', callback_data: 'wall:list:approved' }]);
+  await telegram(config, 'sendMessage', { chat_id: chatId, text, parse_mode: 'HTML', reply_markup: { inline_keyboard: rows } }, fetchImpl);
 }
 
 async function moderate(config, id, status, fetchImpl) {
@@ -97,36 +163,78 @@ export function createTelegramAdminHandler({ env = process.env, fetchImpl = glob
     if (callback) {
       const chatId = callback.message?.chat?.id;
       if (!isAdmin(config, callback.from?.id, chatId)) return json(200, { ok: true });
-      const match = /^wall:(approve|reject):([a-zA-Z0-9_-]{16,80})$/u.exec(String(callback.data || ''));
+      const match = /^wall:(approve|reject|open|view|delete|remove|list|page):([a-zA-Z0-9_-]{1,80})$/u.exec(String(callback.data || ''));
       if (!match) return json(200, { ok: true });
-      const status = match[1] === 'approve' ? 'approved' : 'rejected';
       await telegram(config, 'answerCallbackQuery', { callback_query_id: callback.id, text: 'Memproses...' }, fetchImpl).catch(() => {});
       try {
-        const result = await moderate(config, match[2], status, fetchImpl);
-        if (result.ok && callback.message?.message_id) await telegram(config, 'editMessageText', { chat_id: chatId, message_id: callback.message.message_id, text: messageText(result.message, status), parse_mode: 'HTML' }, fetchImpl).catch(() => {});
-      } catch { logError({ event: 'telegram_admin_moderation_failed' }); }
+        const [, action, id] = match;
+        const edit = (text, reply_markup = { inline_keyboard: [] }) => telegram(config, 'editMessageText', {
+          chat_id: chatId, message_id: callback.message?.message_id, text, parse_mode: 'HTML', reply_markup,
+        }, fetchImpl);
+        if (action === 'list') {
+          if (['all', 'approved', 'pending'].includes(id)) await sendList(config, chatId, id, {}, fetchImpl);
+        } else if (action === 'page' && VALID_ID.test(id)) {
+          const state = parseStored(await redis(config, ['GET', `${config.prefix}:admin-page:${id}`], fetchImpl));
+          if (state && ['all', 'approved', 'pending'].includes(state.kind)) await sendList(config, chatId, state.kind, state, fetchImpl);
+          else await telegram(config, 'sendMessage', { chat_id: chatId, text: 'Halaman sudah kedaluwarsa. Ketik /messages untuk membuka daftar lagi.' }, fetchImpl);
+        } else if (VALID_ID.test(id)) {
+          if (action === 'remove') {
+            const result = await redis(config, ['EVAL', DELETE_MESSAGE_SCRIPT, 3,
+              `${config.prefix}:message:${id}`, `${config.prefix}:pending`, `${config.prefix}:approved`, id,
+            ], fetchImpl);
+            await edit(Number(result) === 1 ? 'Pesan sudah dihapus. Pesan ini tidak lagi masuk daftar publik web.' : 'Pesan ini sudah dihapus sebelumnya.');
+          } else if (action === 'open' || action === 'view' || action === 'delete') {
+            const message = await getMessage(config, id, fetchImpl);
+            if (!message) await edit('Pesan ini sudah dihapus atau tidak ditemukan.');
+            else if (action === 'open') await telegram(config, 'sendMessage', {
+              chat_id: chatId, text: messageText(message, message.status), parse_mode: 'HTML', reply_markup: keyboard(id, message.status),
+            }, fetchImpl);
+            else if (action === 'delete') await edit(`${messageText(message, message.status)}\n\n<b>Hapus pesan ini?</b>\nPesan akan dihapus dari arsip dan web.`, {
+              inline_keyboard: [[{ text: 'Ya, hapus', callback_data: `wall:remove:${id}` }, { text: 'Batal', callback_data: `wall:view:${id}` }]],
+            });
+            else await edit(messageText(message, message.status), keyboard(id, message.status));
+          } else {
+            const status = action === 'approve' ? 'approved' : 'rejected';
+            const result = await moderate(config, id, status, fetchImpl);
+            if (result.ok) await edit(messageText(result.message, status), keyboard(id, status));
+            else {
+              const current = await getMessage(config, id, fetchImpl);
+              await edit(current ? messageText(current, current.status) : 'Pesan ini sudah dihapus atau tidak ditemukan.', current ? keyboard(id, current.status) : { inline_keyboard: [] });
+            }
+          }
+        }
+      } catch {
+        logError({ event: 'telegram_admin_moderation_failed' });
+        await telegram(config, 'sendMessage', { chat_id: chatId, text: 'Permintaan belum berhasil diproses. Coba lagi atau ketik /messages.' }, fetchImpl).catch(() => {});
+      }
       return json(200, { ok: true });
     }
 
     const incoming = update?.message;
     const chatId = incoming?.chat?.id;
     if (!isAdmin(config, incoming?.from?.id, chatId)) return json(200, { ok: true });
-    const command = /^\/(menu|pending|stats)(?:@[^\s]+)?(?:\s|$)/iu.exec(String(incoming?.text || ''));
+    const command = /^\/(menu|messages|approved|pending|stats)(?:@[^\s]+)?(?:\s|$)/iu.exec(String(incoming?.text || ''));
     if (!command) return json(200, { ok: true });
     try {
       if (command[1].toLowerCase() === 'menu') {
-        await telegram(config, 'sendMessage', { chat_id: chatId, text: menuText(), parse_mode: 'HTML', disable_web_page_preview: true }, fetchImpl);
+        await telegram(config, 'sendMessage', {
+          chat_id: chatId, text: menuText(), parse_mode: 'HTML', disable_web_page_preview: true,
+          reply_markup: { inline_keyboard: [
+            [{ text: 'Semua pesan', callback_data: 'wall:list:all' }, { text: 'Tampil di web', callback_data: 'wall:list:approved' }],
+            [{ text: 'Menunggu persetujuan', callback_data: 'wall:list:pending' }],
+          ] },
+        }, fetchImpl);
       } else if (command[1].toLowerCase() === 'stats') {
         const [pending, approved] = await Promise.all([redis(config, ['ZCARD', `${config.prefix}:pending`], fetchImpl), redis(config, ['ZCARD', `${config.prefix}:approved`], fetchImpl)]);
         await telegram(config, 'sendMessage', { chat_id: chatId, text: `<b>BHARASENA Admin</b>\nPending: ${pending}\nTampil: ${approved}`, parse_mode: 'HTML' }, fetchImpl);
       } else {
-        const ids = await redis(config, ['ZREVRANGE', `${config.prefix}:pending`, 0, 9], fetchImpl);
-        const values = ids.length ? await redis(config, ['MGET', ...ids.map((id) => `${config.prefix}:message:${id}`)], fetchImpl) : [];
-        const pending = (values || []).map(parseStored).filter((message) => message?.status === 'pending');
-        if (!pending.length) await telegram(config, 'sendMessage', { chat_id: chatId, text: 'Tidak ada pesan yang menunggu moderasi.' }, fetchImpl);
-        for (const message of pending) await telegram(config, 'sendMessage', { chat_id: chatId, text: messageText(message), parse_mode: 'HTML', reply_markup: keyboard(message.id) }, fetchImpl);
+        const kind = command[1].toLowerCase() === 'messages' ? 'all' : command[1].toLowerCase();
+        await sendList(config, chatId, kind, {}, fetchImpl);
       }
-    } catch { logError({ event: 'telegram_admin_command_failed' }); }
+    } catch {
+      logError({ event: 'telegram_admin_command_failed' });
+      await telegram(config, 'sendMessage', { chat_id: chatId, text: 'Daftar belum dapat dimuat. Coba lagi sebentar.' }, fetchImpl).catch(() => {});
+    }
     return json(200, { ok: true });
   };
 }

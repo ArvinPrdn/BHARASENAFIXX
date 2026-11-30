@@ -108,6 +108,6 @@ export async function handleGalleryUpdate({ config, update, fetchImpl = globalTh
     await prompt(config, message.chat.id, 'Foto diterima. Foto ini untuk hari keberapa?', fetchImpl, { reply_markup: dayKeyboard() });
     return true;
   }
-  if (session?.step && message.text) { await handleText(config, message, session, fetchImpl); return true; }
+  if (session?.step && message.text && (!message.text.startsWith('/') || message.text === '/skip')) { await handleText(config, message, session, fetchImpl); return true; }
   return false;
 }

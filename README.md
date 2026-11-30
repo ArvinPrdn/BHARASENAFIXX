@@ -118,6 +118,25 @@ hanya boleh dipakai jika reverse proxy tepercaya mengendalikan header forwarded.
 
 ## Data acara
 
+### Mengelola dinding pesan dari Telegram
+
+Gunakan bot dan grup admin yang sudah tersambung. Tidak ada environment variable atau webhook baru.
+
+- `/menu`: petunjuk admin, termasuk pengelolaan foto.
+- `/messages`: seluruh arsip pesan, termasuk pesan lama yang disetujui atau ditolak.
+- `/approved`: pesan yang sedang ditampilkan di web.
+- `/pending`: pesan yang menunggu persetujuan.
+- `/stats`: jumlah pesan yang menunggu dan yang tampil.
+
+Daftar berisi maksimal lima pesan per halaman. Tekan **Berikutnya** untuk melanjutkan,
+atau **Buka pesan** untuk mengelolanya. Untuk menghapus, tekan **Hapus pesan**, lalu
+**Ya, hapus**. **Batal** mengembalikan tampilan pesan tanpa mengubah data.
+Penghapusan menghapus record dan indeks publik secara atomik. Pesan tidak lagi
+dikembalikan API setelah cache CDN diperbarui (15 detik); tab web yang terbuka
+memuat ulang daftar tiap 30 detik. Penghapusan tidak menghentikan upload foto yang
+sedang diisi admin. Tombol halaman kedaluwarsa setelah satu jam; ketik perintah lagi
+untuk membuka daftar baru.
+
 Pengaturan pencarian Google untuk domain `www.bharasena.com` dan langkah verifikasi
 Search Console ada di [docs/GOOGLE_SEARCH.md](docs/GOOGLE_SEARCH.md).
 
