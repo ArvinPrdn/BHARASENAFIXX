@@ -91,6 +91,7 @@ async function handleCallback(config, callback, fetchImpl, logError) {
   try {
     const record = await publish(config, session, data === 'gallery:publish' ? 'published' : 'draft', fetchImpl);
     await clearSession(config, userId, fetchImpl);
+    await redis(config, ['LPUSH', `${config.prefix}:admin:audit`, JSON.stringify({ action: `gallery.${record.status}`, subject: record.id, at: new Date().toISOString() })], fetchImpl).catch(() => {});
     await telegram(config, 'editMessageText', { chat_id: chatId, message_id: callback.message?.message_id, text: (record.status === 'published' ? 'Foto sudah terbit di galeri.' : 'Foto tersimpan sebagai draft.') + '\n\nPilih Frame 1, 2, atau 3 untuk memasangnya di beranda.', reply_markup: photoKeyboard(record) }, fetchImpl).catch(() => {});
   } catch (error) {
     logError({ event: 'gallery_publish_failed', message: String(error.message || error).slice(0, 160) });
@@ -106,8 +107,13 @@ export async function handleGalleryUpdate({ config, update, fetchImpl = globalTh
   }
   const message = update?.message;
   if (!message || !adminAllowed(config, message.from?.id, message.chat?.id)) return false;
-  if (/^\/(photos|foto)(?:@[^\s]+)?(?:\s|$)/iu.test(String(message.text || ''))) {
-    try { await sendPhotoList(config, message.chat.id, fetchImpl); }
+  const photoCommand = /^\/(photos|foto|trash|search)(?:@[^\s]+)?(?:\s+(.*))?$/iu.exec(String(message.text || ''));
+  if (photoCommand) {
+    try {
+      const command = photoCommand[1].toLowerCase();
+      const query = command === 'search' ? String(photoCommand[2] || '').trim().slice(0, 80) : '';
+      await sendPhotoList(config, message.chat.id, fetchImpl, { kind: command === 'trash' ? 'trash' : 'active' }, query);
+    }
     catch { logError({ event: 'gallery_list_failed' }); await prompt(config, message.chat.id, 'Daftar foto belum dapat dimuat. Coba lagi sebentar.', fetchImpl).catch(() => {}); }
     return true;
   }

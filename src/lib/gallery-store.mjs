@@ -16,8 +16,10 @@ export const CHANGE_PHOTO_SCRIPT = `
 local raw = redis.call('GET', KEYS[1])
 if not raw then return 0 end
 local photo = cjson.decode(raw)
-if photo.status ~= 'published' and photo.status ~= 'draft' then return 0 end
 local action = ARGV[2]
+if action == 'restore' then
+  if photo.status ~= 'trash' then return 0 end
+elseif photo.status ~= 'published' and photo.status ~= 'draft' then return 0 end
 if action == 'remove' or action == 'unhome' then
   for slot = 1, 3 do
     if redis.call('HGET', KEYS[4], tostring(slot)) == ARGV[1] then
@@ -26,9 +28,12 @@ if action == 'remove' or action == 'unhome' then
   end
 end
 if action == 'remove' then
+  photo.status = 'trash'
+  photo.deleted_at = ARGV[5]
+  redis.call('SET', KEYS[1], cjson.encode(photo))
   redis.call('ZREM', KEYS[2], ARGV[1])
   redis.call('ZREM', KEYS[3], ARGV[1])
-  redis.call('DEL', KEYS[1])
+  redis.call('ZADD', KEYS[5], tonumber(ARGV[4]), ARGV[1])
 elseif action == 'publish' or action == 'home' then
   photo.status = 'published'
   redis.call('SET', KEYS[1], cjson.encode(photo))
@@ -42,6 +47,12 @@ elseif action == 'publish' or action == 'home' then
     end
     redis.call('HSET', KEYS[4], ARGV[3], ARGV[1])
   end
+elseif action == 'restore' then
+  photo.status = 'published'
+  photo.deleted_at = nil
+  redis.call('SET', KEYS[1], cjson.encode(photo))
+  redis.call('ZREM', KEYS[5], ARGV[1])
+  redis.call('ZADD', KEYS[2], ARGV[4], ARGV[1])
 end
 return 1
 `;

@@ -152,6 +152,9 @@ Tekan **Buka foto** untuk melihat judul, keterangan, status, dan posisi beranda.
 - **Hapus foto**, lalu **Ya, hapus dari web**, menghapus metadata foto, indeks
   terbit/draft, dan seluruh referensi frame dalam satu transaksi Redis. Foto
   tidak lagi tersedia melalui API publik; file asal di Blob tetap disimpan.
+- Foto yang masuk trash dapat dilihat dengan `/trash`, lalu dipulihkan atau
+  dihapus permanen. Penghapusan permanen mencoba menghapus file Blob; jika
+  Blob sedang gagal, metadata tetap dihapus dan bot memberi tahu hasilnya.
 - Setelah upload baru selesai, tombol frame dan hapus juga langsung tersedia.
 
 Beranda mengambil tiga pilihan lewat `/api/gallery?home=1`; slot kosong tetap
@@ -159,6 +162,16 @@ menampilkan bingkai awal. Beranda dan halaman galeri memperbarui foto tiap
 30 detik saat tab terlihat. Cache API berlaku 30 detik, sehingga perubahan
 biasanya terlihat dalam sekitar satu menit. Gunakan bot, Redis, Blob, dan
 webhook yang sudah tersambung; tidak perlu environment variable tambahan.
+
+### Operasional cepat
+
+- `/health`: cek koneksi Redis, Blob, dan Telegram.
+- `/log`: lihat 20 aktivitas admin terakhir.
+- `/backup`: kirim snapshot metadata galeri ke chat admin.
+- `/search kata`: cari foto berdasarkan judul, hari, keterangan, atau kredit.
+
+Backup berisi metadata, bukan salinan file foto. File tetap berada di Blob dan
+perlu dicadangkan melalui storage provider bila ingin salinan binernya.
 
 Pengaturan pencarian Google untuk domain `www.bharasena.com` dan langkah verifikasi
 Search Console ada di [docs/GOOGLE_SEARCH.md](docs/GOOGLE_SEARCH.md).

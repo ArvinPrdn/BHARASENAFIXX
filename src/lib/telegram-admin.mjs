@@ -45,6 +45,34 @@ async function telegram(config, method, payload, fetchImpl) {
   if (!result.ok) throw new Error('Telegram unavailable');
   return result.result;
 }
+async function audit(config, action, subject, fetchImpl) {
+  const entry = JSON.stringify({ action, subject: String(subject || ''), at: new Date().toISOString() });
+  await redis(config, ['LPUSH', `${config.prefix}:admin:audit`, entry], fetchImpl).catch(() => {});
+  await redis(config, ['LTRIM', `${config.prefix}:admin:audit`, 0, 99], fetchImpl).catch(() => {});
+}
+async function sendAuditLog(config, chatId, fetchImpl) {
+  const entries = await redis(config, ['LRANGE', `${config.prefix}:admin:audit`, 0, 19], fetchImpl);
+  const text = entries.length ? entries.map((entry) => {
+    const item = parseStored(entry);
+    return `${escapeHtml(item?.at || '')} · <b>${escapeHtml(item?.action || 'aktivitas')}</b> · ${escapeHtml(item?.subject || '')}`;
+  }).join('\n') : 'Belum ada aktivitas admin.';
+  await telegram(config, 'sendMessage', { chat_id: chatId, text: `<b>Aktivitas admin</b>\n\n${text}`.slice(0, 4000), parse_mode: 'HTML' }, fetchImpl);
+}
+async function sendHealth(config, chatId, fetchImpl) {
+  const checks = [];
+  try { checks.push(`Redis: ${await redis(config, ['PING'], fetchImpl) === 'PONG' ? 'OK' : 'Gagal'}`); } catch { checks.push('Redis: Gagal'); }
+  if (config.blobToken) {
+    try { const response = await fetchImpl('https://blob.vercel-storage.com', { method: 'HEAD', headers: { Authorization: `Bearer ${config.blobToken}` }, signal: AbortSignal.timeout(5000) }); checks.push(`Blob: ${response.ok || response.status === 401 ? 'OK' : 'Gagal'}`); } catch { checks.push('Blob: Gagal'); }
+  } else checks.push('Blob: Token belum diatur');
+  try { await telegram(config, 'getMe', {}, fetchImpl); checks.push('Telegram: OK'); } catch { checks.push('Telegram: Gagal'); }
+  await telegram(config, 'sendMessage', { chat_id: chatId, text: `<b>Health BHARASENA</b>\n\n${checks.join('\n')}` , parse_mode: 'HTML' }, fetchImpl);
+}
+async function sendBackup(config, chatId, fetchImpl) {
+  const ids = await redis(config, ['SCAN', '0', 'MATCH', `${config.prefix}:gallery:*`, 'COUNT', 200], fetchImpl).then((result) => result[1].filter((key) => /:gallery:[0-9a-f-]{36}$/u.test(key))).catch(() => []);
+  const values = ids.length ? await redis(config, ['MGET', ...ids], fetchImpl).catch(() => []) : [];
+  const payload = JSON.stringify({ exportedAt: new Date().toISOString(), gallery: values.map(parseStored).filter(Boolean) }, null, 2);
+  await telegram(config, 'sendMessage', { chat_id: chatId, text: `<pre>${escapeHtml(payload.slice(0, 3800))}</pre>`, parse_mode: 'HTML' }, fetchImpl);
+}
 
 function isAdmin(config, userId, chatId) {
   return config.adminIds.has(String(userId || '')) && (!config.adminChatId || String(config.adminChatId) === String(chatId || ''));
@@ -84,7 +112,12 @@ function menuText() {
     `/approved — lihat pesan yang tampil di web\n` +
     `/pending — lihat pesan yang menunggu\n` +
     `/stats — lihat jumlah pesan\n\n` +
-    `/photos — kelola foto galeri dan beranda\n\n` +
+    `/photos — kelola foto galeri dan beranda\n` +
+    `/trash — pulihkan foto yang dihapus\n` +
+    `/search kata — cari foto berdasarkan judul/hari/kredit\n` +
+    `/health — cek Redis, Blob, dan bot\n` +
+    `/log — lihat aktivitas admin terbaru\n` +
+    `/backup — kirim backup metadata\n\n` +
     `Untuk menghapus: buka pesan, tekan <b>Hapus pesan</b>, lalu konfirmasi. Pesan akan hilang dari web setelah pembaruan otomatis, biasanya maksimal satu menit.\n\n` +
     `<b>🌐 Galeri publik</b>\nhttps://www.bharasena.com/galeri`;
 }
@@ -185,6 +218,7 @@ export function createTelegramAdminHandler({ env = process.env, fetchImpl = glob
             const result = await redis(config, ['EVAL', DELETE_MESSAGE_SCRIPT, 3,
               `${config.prefix}:message:${id}`, `${config.prefix}:pending`, `${config.prefix}:approved`, id,
             ], fetchImpl);
+            await audit(config, 'message.delete', id, fetchImpl);
             await edit(Number(result) === 1 ? 'Pesan sudah dihapus. Pesan ini tidak lagi masuk daftar publik web.' : 'Pesan ini sudah dihapus sebelumnya.');
           } else if (action === 'open' || action === 'view' || action === 'delete') {
             const message = await getMessage(config, id, fetchImpl);
@@ -199,7 +233,7 @@ export function createTelegramAdminHandler({ env = process.env, fetchImpl = glob
           } else {
             const status = action === 'approve' ? 'approved' : 'rejected';
             const result = await moderate(config, id, status, fetchImpl);
-            if (result.ok) await edit(messageText(result.message, status), keyboard(id, status));
+            if (result.ok) { await audit(config, `message.${status}`, id, fetchImpl); await edit(messageText(result.message, status), keyboard(id, status)); }
             else {
               const current = await getMessage(config, id, fetchImpl);
               await edit(current ? messageText(current, current.status) : 'Pesan ini sudah dihapus atau tidak ditemukan.', current ? keyboard(id, current.status) : { inline_keyboard: [] });
@@ -216,7 +250,7 @@ export function createTelegramAdminHandler({ env = process.env, fetchImpl = glob
     const incoming = update?.message;
     const chatId = incoming?.chat?.id;
     if (!isAdmin(config, incoming?.from?.id, chatId)) return json(200, { ok: true });
-    const command = /^\/(menu|messages|approved|pending|stats)(?:@[^\s]+)?(?:\s|$)/iu.exec(String(incoming?.text || ''));
+    const command = /^\/(menu|messages|approved|pending|stats|health|log|backup)(?:@[^\s]+)?(?:\s|$)/iu.exec(String(incoming?.text || ''));
     if (!command) return json(200, { ok: true });
     try {
       if (command[1].toLowerCase() === 'menu') {
@@ -231,6 +265,12 @@ export function createTelegramAdminHandler({ env = process.env, fetchImpl = glob
       } else if (command[1].toLowerCase() === 'stats') {
         const [pending, approved] = await Promise.all([redis(config, ['ZCARD', `${config.prefix}:pending`], fetchImpl), redis(config, ['ZCARD', `${config.prefix}:approved`], fetchImpl)]);
         await telegram(config, 'sendMessage', { chat_id: chatId, text: `<b>BHARASENA Admin</b>\nPending: ${pending}\nTampil: ${approved}`, parse_mode: 'HTML' }, fetchImpl);
+      } else if (command[1].toLowerCase() === 'health') {
+        await sendHealth(config, chatId, fetchImpl);
+      } else if (command[1].toLowerCase() === 'log') {
+        await sendAuditLog(config, chatId, fetchImpl);
+      } else if (command[1].toLowerCase() === 'backup') {
+        await sendBackup(config, chatId, fetchImpl);
       } else {
         const kind = command[1].toLowerCase() === 'messages' ? 'all' : command[1].toLowerCase();
         await sendList(config, chatId, kind, {}, fetchImpl);

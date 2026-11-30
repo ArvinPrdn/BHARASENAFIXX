@@ -85,7 +85,7 @@ describe('Telegram photo management', () => {
     const id = photos[1]!.id;
     await h.click(`gallery:slot${slot}:${id}`);
     const mutation = h.commands.find((command) => command[0] === 'EVAL')!;
-    expect(mutation.slice(2, 10)).toEqual([4, prefix + id, prefix + 'published', prefix + 'draft', prefix + 'home', id, 'home', String(slot)]);
+    expect(mutation.slice(2, 11)).toEqual([4, prefix + id, prefix + 'published', prefix + 'draft', prefix + 'home', prefix + 'trash', id, 'home', String(slot)]);
     expect(h.outgoing.at(-1)!.payload.text).toContain(`dipasang di Frame ${slot}`);
     expect(h.storage.get(prefix + 'session:7666256021')).toBeUndefined();
   });
@@ -102,15 +102,15 @@ describe('Telegram photo management', () => {
     expect(buttons(h.outgoing.at(-1)!.payload).some((button) => button.text === 'Ya, hapus dari web')).toBe(false);
     expect(h.commands.some((command) => ['EVAL', 'DEL', 'HDEL', 'ZREM'].includes(String(command[0])))).toBe(false);
     await h.click(`gallery:remove:${id}`);
-    expect(h.commands.find((command) => command[0] === 'EVAL')!.slice(2, 10))
-      .toEqual([4, prefix + id, prefix + 'published', prefix + 'draft', prefix + 'home', id, 'remove', '']);
-    expect(h.outgoing.at(-1)!.payload.text).toContain('dihapus dari galeri dan beranda');
+    expect(h.commands.find((command) => command[0] === 'EVAL')!.slice(2, 11))
+      .toEqual([4, prefix + id, prefix + 'published', prefix + 'draft', prefix + 'home', prefix + 'trash', id, 'remove', '']);
+    expect(h.outgoing.at(-1)!.payload.text).toContain('dipindahkan ke trash');
   });
 
   it('can remove a homepage placement without deleting the gallery record', async () => {
     const h = harness();
     await h.click(`gallery:unhome:${photos[0]!.id}`);
-    expect(h.commands.find((command) => command[0] === 'EVAL')![8]).toBe('unhome');
+    expect(h.commands.find((command) => command[0] === 'EVAL')![9]).toBe('unhome');
     expect(h.outgoing.at(-1)!.payload.text).toContain('Foto tetap ada di galeri');
   });
 
