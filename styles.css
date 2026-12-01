@@ -603,6 +603,7 @@ img { max-width: 100%; }
 .talkshow-portraits .speaker-spotlight__portrait { overflow: hidden; padding-top: 6px; border-top: 1px solid var(--rule); }
 .talkshow-portraits .speaker-spotlight__portrait img { height: auto; aspect-ratio: 6 / 7; object-fit: cover; object-position: center top; }
 .talkshow-portraits figcaption { padding: 2px 3px 0; color: var(--champagne); font-size: 11px; line-height: 1.35; text-align: center; }
+.talkshow-portraits figcaption span { display: block; margin-top: 3px; color: var(--muted); }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .programme-agenda > li::before {
