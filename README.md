@@ -166,6 +166,10 @@ webhook yang sudah tersambung; tidak perlu environment variable tambahan.
 ### Operasional cepat
 
 - `/health`: cek koneksi Redis, Blob, dan Telegram.
+  Pemeriksaan Blob memakai API list resmi dengan `limit=1`; tidak mengunggah
+  atau menghapus file. `OK` berarti token bisa membaca store, bukan verifikasi
+  upload/hapus. Token ditolak (401/403), rate limit, dan gangguan jaringan
+  ditampilkan terpisah.
 - `/log`: lihat 20 aktivitas admin terakhir.
 - `/backup`: kirim snapshot metadata galeri ke chat admin.
 - `/search kata`: cari foto berdasarkan judul, hari, keterangan, atau kredit.

@@ -62,7 +62,20 @@ async function sendHealth(config, chatId, fetchImpl) {
   const checks = [];
   try { checks.push(`Redis: ${await redis(config, ['PING'], fetchImpl) === 'PONG' ? 'OK' : 'Gagal'}`); } catch { checks.push('Redis: Gagal'); }
   if (config.blobToken) {
-    try { const response = await fetchImpl('https://blob.vercel-storage.com', { method: 'HEAD', headers: { Authorization: `Bearer ${config.blobToken}` }, signal: AbortSignal.timeout(5000) }); checks.push(`Blob: ${response.ok || response.status === 401 ? 'OK' : 'Gagal'}`); } catch { checks.push('Blob: Gagal'); }
+    try {
+      // Same read-only list endpoint used by @vercel/blob.list({ limit: 1 }).
+      const response = await fetchImpl('https://vercel.com/api/blob?limit=1', {
+        method: 'GET', headers: { Authorization: `Bearer ${config.blobToken}`, 'x-api-version': '13' },
+        redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(7000),
+      });
+      if ([401, 403].includes(response.status)) checks.push(`Blob: Akses ditolak (${response.status}); periksa token dan koneksi store.`);
+      else if (response.status === 429) checks.push('Blob: Batas permintaan tercapai (429). Coba lagi sebentar.');
+      else if (!response.ok) checks.push(`Blob: Gagal (${response.status})`);
+      else {
+        const result = await response.json();
+        checks.push(Array.isArray(result?.blobs) ? 'Blob: OK' : 'Blob: Respons tidak valid.');
+      }
+    } catch { checks.push('Blob: Tidak dapat dihubungi (timeout/error).'); }
   } else checks.push('Blob: Token belum diatur');
   try { await telegram(config, 'getMe', {}, fetchImpl); checks.push('Telegram: OK'); } catch { checks.push('Telegram: Gagal'); }
   await telegram(config, 'sendMessage', { chat_id: chatId, text: `<b>Health BHARASENA</b>\n\n${checks.join('\n')}` , parse_mode: 'HTML' }, fetchImpl);
