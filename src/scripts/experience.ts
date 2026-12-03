@@ -330,18 +330,21 @@ function initSeal() {
   gate.setAttribute('aria-labelledby', 'seal-title');
   gate.innerHTML = `
     <div class="seal-gate__ambient" aria-hidden="true"></div>
-    <div class="seal-card">
-      <span class="seal-card__eyebrow">SEBUAH UNDANGAN</span>
-      <h2 id="seal-title">Untuk malam<br>yang kita rayakan.</h2>
-      <p>BHARASENA · 11—13 DESEMBER 2026</p>
-      <button class="seal-hold" type="button" aria-label="Buka undangan">
-        <svg class="seal-ring" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor">
-          <circle cx="60" cy="60" r="53" stroke-width="1" opacity=".25" />
-          <circle class="seal-progress" cx="60" cy="60" r="53" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
-        </svg>
-        <span class="seal-wax" aria-hidden="true">B</span>
-        <span class="seal-hold__label">Tekan untuk membuka</span>
-      </button>
+    <div class="seal-flight">
+      <div class="seal-card">
+        <span class="seal-card__eyebrow">SEBUAH UNDANGAN</span>
+        <h2 id="seal-title">Untuk malam<br>yang kita rayakan.</h2>
+        <p>BHARASENA · 11—13 DESEMBER 2026</p>
+        <button class="seal-hold" type="button" aria-label="Buka undangan">
+          <svg class="seal-ring" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor">
+            <circle cx="60" cy="60" r="53" stroke-width="1" opacity=".25" />
+            <circle class="seal-progress" cx="60" cy="60" r="53" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+          </svg>
+          <span class="seal-wax" aria-hidden="true">B</span>
+          <span class="seal-hold__label">Tekan untuk membuka</span>
+        </button>
+      </div>
+      <div class="seal-card-back" aria-hidden="true"><span>B</span></div>
     </div>`;
   document.body.append(gate);
   const oldFocus = document.activeElement;
@@ -362,7 +365,7 @@ function initSeal() {
         await progress.animate([{ strokeDashoffset: '1' }, { strokeDashoffset: '0' }], {
           duration: 480, easing: 'ease-out', fill: 'forwards',
         }).finished;
-        const card = $('.seal-card', gate);
+        const card = $('.seal-flight', gate);
         const fullTurn = 2 * Math.PI;
         let angle = Math.random() * fullTurn;
         try {
@@ -381,22 +384,25 @@ function initSeal() {
         );
         const x = directionX * distance;
         const y = directionY * distance;
-        const duration = 1650 + Math.random() * 350;
-        const turn = (9 + Math.random() * 9) * (Math.random() < .5 ? -1 : 1);
-        const lift = Math.min(72, innerHeight * .11);
-        const frames = Array.from({ length: 25 }, (_, index) => {
-          const t = index / 24;
-          const glide = t * (.58 + .42 * t);
-          const arc = 4 * t * (1 - t);
-          const opacity = 1 - clamp((t - .8) / .2, 0, 1);
+        const duration = 1850 + Math.random() * 320;
+        const flip = Math.random() < .5 ? -360 : 360;
+        const roll = (8 + Math.random() * 10) * Math.sign(flip);
+        const lift = Math.min(92, innerHeight * .13);
+        const breeze = Math.min(innerWidth, innerHeight) * (.04 + Math.random() * .05);
+        const frames = Array.from({ length: 33 }, (_, index) => {
+          const t = index / 32;
+          const glide = t * t * t;
+          const billow = Math.sin(Math.PI * t);
+          const sway = Math.sin(2 * Math.PI * t) * billow * breeze;
+          const flipProgress = clamp((t - .08) / .74, 0, 1);
+          const pitch = flip * flipProgress ** 2 * (3 - 2 * flipProgress);
           return {
             offset: t,
-            transform: `perspective(1000px) translate(${x * glide}px, ${y * glide - lift * arc}px) rotate(${turn * t}deg) rotateX(${9 * arc}deg) scale(${1 - .12 * t + .035 * arc})`,
-            opacity,
+            transform: `perspective(1200px) translate3d(${x * glide - directionY * sway}px, ${y * glide - lift * billow + directionX * sway}px, 0) rotate(${roll * billow}deg) rotateY(${12 * billow}deg) rotateX(${pitch}deg) scale(${1 + .045 * billow - .18 * glide})`,
           };
         });
-        const flight = card.animate(frames, { duration, easing: 'cubic-bezier(.42, .05, .56, .98)', fill: 'forwards' });
-        gate.animate([{ opacity: 1 }, { opacity: 1, offset: .48 }, { opacity: 0 }], { duration, fill: 'forwards' });
+        const flight = card.animate(frames, { duration, fill: 'forwards' });
+        gate.animate([{ opacity: 1 }, { opacity: 1, offset: .63 }, { opacity: 0 }], { duration, fill: 'forwards' });
         await flight.finished;
       }
     } finally {

@@ -1292,6 +1292,20 @@ img { max-width: 100%; }
 .seal-gate.is-holding .seal-wax { box-shadow: inset -8px -10px 13px rgba(27,1,4,.34), 0 0 35px rgba(233,212,154,.38); }
 .seal-gate .seal-card { max-height: calc(100dvh - 24px); min-height: min(530px, calc(100dvh - 24px)); overflow-y: auto; }
 .seal-gate .seal-card h2 { font-size: clamp(2.8rem, 6vw, 4.1rem); }
+.seal-flight { display: grid; transform-style: preserve-3d; }
+.seal-flight > * { grid-area: 1 / 1; backface-visibility: hidden; }
+.seal-card-back {
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform: rotateX(180deg);
+  background: linear-gradient(145deg, #4a292d, #251217 60%, #381921);
+  border: 1px solid var(--champagne);
+  color: var(--champagne);
+  font: 500 4rem/1 var(--display);
+  pointer-events: none;
+}
+.seal-card-back::before { content: ''; position: absolute; inset: 12px; border: 1px solid var(--rule); }
 @media (max-width: 480px) {
   .seal-gate .seal-card { width: calc(100vw - 40px); padding: 38px 22px 28px; }
   .seal-gate .seal-card h2 { font-size: clamp(2.5rem, 12vw, 3.5rem); overflow-wrap: anywhere; }
