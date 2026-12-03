@@ -373,23 +373,30 @@ function initSeal() {
           }
           sessionStorage.setItem('bharasena-seal-angle', String(angle));
         } catch { /* Use the random angle if storage is unavailable. */ }
-        const distance = Math.hypot(innerWidth, innerHeight);
-        const x = Math.cos(angle) * distance;
-        const y = Math.sin(angle) * distance;
+        const directionX = Math.cos(angle);
+        const directionY = Math.sin(angle);
+        const distance = Math.min(
+          (innerWidth + card.offsetWidth) / (2 * Math.abs(directionX)),
+          (innerHeight + card.offsetHeight) / (2 * Math.abs(directionY)),
+        );
+        const x = directionX * distance;
+        const y = directionY * distance;
         const duration = 1650 + Math.random() * 350;
-        const swing = Math.min(innerWidth, innerHeight) * (.07 + Math.random() * .11)
-          * (Math.random() < .5 ? -1 : 1);
-        const driftX = -Math.sin(angle) * swing;
-        const driftY = Math.cos(angle) * swing;
-        const lean = 10 + Math.random() * 18;
-        const turn = (30 + Math.random() * 50) * Math.sign(swing);
-        const flight = card.animate([
-          { transform: 'perspective(850px) translate(0, 0) rotate(0) scale(1)', opacity: 1 },
-          { transform: `perspective(850px) translate(${x * .04 + driftX}px, ${y * .04 + driftY}px) rotate(${-turn * .28}deg) rotateX(${lean}deg) scale(.99)`, offset: .28 },
-          { transform: `perspective(850px) translate(${x * .17 - driftX * .48}px, ${y * .17 - driftY * .48}px) rotate(${turn * .42}deg) rotateX(${-lean * .7}deg) scale(.95)`, opacity: 1, offset: .65 },
-          { transform: `perspective(850px) translate(${x}px, ${y}px) rotate(${turn}deg) rotateX(${lean}deg) scale(.75)`, opacity: 0 },
-        ], { duration, easing: 'ease-in', fill: 'forwards' });
-        gate.animate([{ opacity: 1 }, { opacity: 1, offset: .64 }, { opacity: 0 }], { duration, fill: 'forwards' });
+        const turn = (9 + Math.random() * 9) * (Math.random() < .5 ? -1 : 1);
+        const lift = Math.min(72, innerHeight * .11);
+        const frames = Array.from({ length: 25 }, (_, index) => {
+          const t = index / 24;
+          const glide = t * (.58 + .42 * t);
+          const arc = 4 * t * (1 - t);
+          const opacity = 1 - clamp((t - .8) / .2, 0, 1);
+          return {
+            offset: t,
+            transform: `perspective(1000px) translate(${x * glide}px, ${y * glide - lift * arc}px) rotate(${turn * t}deg) rotateX(${9 * arc}deg) scale(${1 - .12 * t + .035 * arc})`,
+            opacity,
+          };
+        });
+        const flight = card.animate(frames, { duration, easing: 'cubic-bezier(.42, .05, .56, .98)', fill: 'forwards' });
+        gate.animate([{ opacity: 1 }, { opacity: 1, offset: .48 }, { opacity: 0 }], { duration, fill: 'forwards' });
         await flight.finished;
       }
     } finally {
