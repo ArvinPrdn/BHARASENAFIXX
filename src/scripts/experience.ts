@@ -335,6 +335,10 @@ function initSeal() {
       <h2 id="seal-title">Untuk malam<br>yang kita rayakan.</h2>
       <p>BHARASENA · 11—13 DESEMBER 2026</p>
       <button class="seal-hold" type="button" aria-label="Buka undangan">
+        <svg class="seal-ring" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor">
+          <circle cx="60" cy="60" r="53" stroke-width="1" opacity=".25" />
+          <circle class="seal-progress" cx="60" cy="60" r="53" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+        </svg>
         <span class="seal-wax" aria-hidden="true">B</span>
         <span class="seal-hold__label">Tekan untuk membuka</span>
       </button>
@@ -354,6 +358,10 @@ function initSeal() {
     closing = true;
     try {
       if (!reduceMotion()) {
+        const progress = $('.seal-progress', hold);
+        await progress.animate([{ strokeDashoffset: '1' }, { strokeDashoffset: '0' }], {
+          duration: 480, easing: 'ease-out', fill: 'forwards',
+        }).finished;
         const card = $('.seal-card', gate);
         const fullTurn = 2 * Math.PI;
         let angle = Math.random() * fullTurn;
@@ -368,13 +376,20 @@ function initSeal() {
         const distance = Math.hypot(innerWidth, innerHeight);
         const x = Math.cos(angle) * distance;
         const y = Math.sin(angle) * distance;
-        const turn = x < 0 ? -32 : 32;
+        const duration = 1650 + Math.random() * 350;
+        const swing = Math.min(innerWidth, innerHeight) * (.07 + Math.random() * .11)
+          * (Math.random() < .5 ? -1 : 1);
+        const driftX = -Math.sin(angle) * swing;
+        const driftY = Math.cos(angle) * swing;
+        const lean = 10 + Math.random() * 18;
+        const turn = (30 + Math.random() * 50) * Math.sign(swing);
         const flight = card.animate([
-          { transform: 'perspective(850px) translate(0, 0) rotate(0)', opacity: 1 },
-          { transform: `perspective(850px) translate(${x * .12}px, ${y * .12}px) rotate(${turn * .4}deg) rotateX(14deg)`, offset: .3 },
-          { transform: `perspective(850px) translate(${x}px, ${y}px) rotate(${turn}deg) rotateX(38deg)`, opacity: 0 },
-        ], { duration: 740, easing: 'cubic-bezier(.45, .05, .65, 1)', fill: 'forwards' });
-        gate.animate([{ opacity: 1 }, { opacity: 1, offset: .36 }, { opacity: 0 }], { duration: 740, fill: 'forwards' });
+          { transform: 'perspective(850px) translate(0, 0) rotate(0) scale(1)', opacity: 1 },
+          { transform: `perspective(850px) translate(${x * .04 + driftX}px, ${y * .04 + driftY}px) rotate(${-turn * .28}deg) rotateX(${lean}deg) scale(.99)`, offset: .28 },
+          { transform: `perspective(850px) translate(${x * .17 - driftX * .48}px, ${y * .17 - driftY * .48}px) rotate(${turn * .42}deg) rotateX(${-lean * .7}deg) scale(.95)`, opacity: 1, offset: .65 },
+          { transform: `perspective(850px) translate(${x}px, ${y}px) rotate(${turn}deg) rotateX(${lean}deg) scale(.75)`, opacity: 0 },
+        ], { duration, easing: 'ease-in', fill: 'forwards' });
+        gate.animate([{ opacity: 1 }, { opacity: 1, offset: .64 }, { opacity: 0 }], { duration, fill: 'forwards' });
         await flight.finished;
       }
     } finally {
