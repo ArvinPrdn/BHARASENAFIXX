@@ -323,11 +323,6 @@ function initTimeline(openFinale) {
 }
 
 function initSeal() {
-  let visited = false;
-  try { visited = sessionStorage.getItem('bharasena-opened') === '1'; } catch { /* private mode */ }
-  if (visited) {
-    return;
-  }
   const gate = document.createElement('div');
   gate.className = 'seal-gate';
   gate.setAttribute('role', 'dialog');
@@ -339,10 +334,9 @@ function initSeal() {
       <span class="seal-card__eyebrow">SEBUAH UNDANGAN</span>
       <h2 id="seal-title">Untuk malam<br>yang kita rayakan.</h2>
       <p>BHARASENA · 11—13 DESEMBER 2026</p>
-      <button class="seal-hold" type="button" aria-label="Tahan untuk membuka undangan">
-        <svg class="seal-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="327" stroke-dashoffset="calc(327 * (1 - var(--seal-progress, 0)))" /></svg>
+      <button class="seal-hold" type="button" aria-label="Buka undangan">
         <span class="seal-wax" aria-hidden="true">B</span>
-        <span class="seal-hold__label">Tahan untuk membuka</span>
+        <span class="seal-hold__label">Tekan untuk membuka</span>
       </button>
     </div>`;
   document.body.append(gate);
@@ -353,71 +347,54 @@ function initSeal() {
   const previousOverflow = document.body.style.overflow;
   document.body.style.overflow = 'hidden';
   const hold = $('.seal-hold', gate);
-  const ring = $('.seal-ring circle', gate);
-  let holding = false;
-  let holdStart = 0;
   let closing = false;
 
-  function close() {
+  async function openInvitation() {
     if (closing) return;
     closing = true;
-    holding = false;
-    try { sessionStorage.setItem('bharasena-opened', '1'); } catch { /* private mode */ }
-    gate.classList.add('is-opening');
-    setTimeout(() => {
+    try {
+      if (!reduceMotion()) {
+        const card = $('.seal-card', gate);
+        const fullTurn = 2 * Math.PI;
+        let angle = Math.random() * fullTurn;
+        try {
+          const lastAngle = sessionStorage.getItem('bharasena-seal-angle');
+          if (lastAngle !== null && Number.isFinite(Number(lastAngle))) {
+            const minimumTurn = Math.PI / 3;
+            angle = (Number(lastAngle) + minimumTurn + Math.random() * (fullTurn - 2 * minimumTurn)) % fullTurn;
+          }
+          sessionStorage.setItem('bharasena-seal-angle', String(angle));
+        } catch { /* Use the random angle if storage is unavailable. */ }
+        const distance = Math.hypot(innerWidth, innerHeight);
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+        const turn = x < 0 ? -32 : 32;
+        const flight = card.animate([
+          { transform: 'perspective(850px) translate(0, 0) rotate(0)', opacity: 1 },
+          { transform: `perspective(850px) translate(${x * .12}px, ${y * .12}px) rotate(${turn * .4}deg) rotateX(14deg)`, offset: .3 },
+          { transform: `perspective(850px) translate(${x}px, ${y}px) rotate(${turn}deg) rotateX(38deg)`, opacity: 0 },
+        ], { duration: 740, easing: 'cubic-bezier(.45, .05, .65, 1)', fill: 'forwards' });
+        gate.animate([{ opacity: 1 }, { opacity: 1, offset: .36 }, { opacity: 0 }], { duration: 740, fill: 'forwards' });
+        await flight.finished;
+      }
+    } finally {
       gate.remove();
       siblings.forEach((child, i) => { child.inert = previousInert[i]; });
       document.body.style.overflow = previousOverflow;
       if (oldFocus instanceof HTMLElement && oldFocus !== document.body && oldFocus.isConnected) oldFocus.focus();
       else { const main = $('main'); if (main) { main.tabIndex = -1; main.focus({ preventScroll: true }); } }
-    }, reduceMotion() ? 120 : 520);
-  }
-  function stopHold() {
-    if (!holding) return;
-    holding = false;
-    hold.style.setProperty('--seal-progress', '0');
-    if (ring) ring.style.strokeDashoffset = '327';
-    gate.classList.remove('is-holding');
-  }
-  function startHold(event) {
-    if (reduceMotion()) { close(); return; }
-    if (event?.type === 'pointerdown' && event.button !== 0) return;
-    if (holding || closing) return;
-    holding = true;
-    holdStart = performance.now();
-    gate.classList.add('is-holding');
-    if (event?.pointerId !== undefined) hold.setPointerCapture?.(event.pointerId);
-    requestFrame();
-  }
-  addFrameTask((time) => {
-    if (!holding || closing) return false;
-    const progress = clamp((time - holdStart) / 900, 0, 1);
-    hold.style.setProperty('--seal-progress', String(progress));
-    if (ring) ring.style.strokeDashoffset = String(327 * (1 - progress));
-    if (progress >= 1) {
-      navigator.vibrate?.(35);
-      close();
-      return false;
     }
-    return true;
-  });
-  hold.addEventListener('pointerdown', startHold);
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach((name) => hold.addEventListener(name, stopHold));
-  hold.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); startHold(event); }
-  });
-  hold.addEventListener('keyup', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); stopHold(); }
-  });
-  hold.addEventListener('click', (event) => event.preventDefault());
-  hold.addEventListener('click', () => { if (reduceMotion()) close(); });
+  }
+  hold.addEventListener('click', openInvitation);
   gate.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') { event.preventDefault(); close(); return; }
-    if (event.key !== 'Tab') return;
-    const options = [hold];
-    const first = options[0], last = options.at(-1);
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-    if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      hold.focus();
+    }
   });
   hold.focus();
 }
