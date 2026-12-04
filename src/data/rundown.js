@@ -1,16 +1,16 @@
-// Official schedule from RUNDOWN FIX BEGETE.docx.
+// Official schedule with the revised Day 1 programme.
 export const programme = [
   {
     "day": "11",
     "date": "2026-12-11",
     "weekday": "Jumat",
     "title": "Taruna Bakti & Kegiatan Keagamaan",
-    "hours": "06.00–21.00",
+    "hours": "06.00–selesai",
     "groups": [
       {
         "id": "11-2",
-        "label": "Taruna Bakti dan kegiatan keagamaan",
-        "title": "Taruna Bakti & Kegiatan Keagamaan",
+        "label": "Pagi",
+        "title": "Pagi",
         "rows": [
           {
             "time": "06.00–06.15",
@@ -39,97 +39,6 @@ export const programme = [
             "description": "Seluruh TB 6 di tempat ibadah masing-masing",
             "start": "12:00",
             "end": "12:45"
-          },
-          {
-            "time": "16.50–17.00",
-            "title": "Apel makan malam",
-            "description": "Pelaksanaan per batalyon TB",
-            "start": "16:50",
-            "end": "17:00"
-          },
-          {
-            "time": "17.00–17.20",
-            "title": "Makan malam",
-            "description": "Pelaksanaan makan malam di Rukan",
-            "start": "17:00",
-            "end": "17:20"
-          },
-          {
-            "time": "17.20–17.25",
-            "title": "Pergeseran salat Maghrib",
-            "description": "Pelaksanaan ibadah di masjid bagi Muslim",
-            "start": "17:20",
-            "end": "17:25"
-          },
-          {
-            "time": "17.25–17.40",
-            "title": "Ibadah salat Maghrib",
-            "description": "Pelaksanaan ibadah di Lapangan Tribrata",
-            "start": "17:25",
-            "end": "17:40"
-          },
-          {
-            "time": "17.40–18.50",
-            "title": "Hadrah dan Istighosah",
-            "description": "Pelaksanaan hadrah di Lapangan Tribrata",
-            "start": "17:40",
-            "end": "18:50"
-          },
-          {
-            "time": "18.50–19.00",
-            "title": "Ibadah salat Isya",
-            "description": "Pelaksanaan ibadah di Lapangan Tribrata",
-            "start": "18:50",
-            "end": "19:00"
-          },
-          {
-            "time": "19.00–19.05",
-            "title": "Pergeseran ke Lapangan Tribrata",
-            "description": "Pergeseran talkshow",
-            "start": "19:00",
-            "end": "19:05"
-          },
-          {
-            "time": "19.05–19.10",
-            "title": "Pembukaan",
-            "description": "MC dan host",
-            "start": "19:05",
-            "end": "19:10"
-          },
-          {
-            "time": "19.10–19.15",
-            "title": "Sambutan kepala sekolah",
-            "description": "Dr. Elis Santi, M.Pd.",
-            "start": "19:10",
-            "end": "19:15"
-          },
-          {
-            "time": "19.15–19.20",
-            "title": "Sambutan komite",
-            "description": "Komite yang mewakili",
-            "start": "19:15",
-            "end": "19:20"
-          },
-          {
-            "time": "19.20–19.35",
-            "title": "Santunan anak yatim",
-            "description": "Santunan anak yatim",
-            "start": "19:20",
-            "end": "19:35"
-          },
-          {
-            "time": "19.35–20.40",
-            "title": "Talkshow Tiga Agama",
-            "description": "Ustaz, pendeta, dan pemangku",
-            "start": "19:35",
-            "end": "20:40"
-          },
-          {
-            "time": "20.40–21.00",
-            "title": "Doa bersama tiga agama dan penutupan",
-            "description": "Dipimpin oleh pemuka agama masing-masing",
-            "start": "20:40",
-            "end": "21:00"
           }
         ]
       }
