@@ -330,21 +330,18 @@ function initSeal() {
   gate.setAttribute('aria-labelledby', 'seal-title');
   gate.innerHTML = `
     <div class="seal-gate__ambient" aria-hidden="true"></div>
-    <div class="seal-flight">
-      <div class="seal-card">
-        <span class="seal-card__eyebrow">SEBUAH UNDANGAN</span>
-        <h2 id="seal-title">Untuk malam<br>yang kita rayakan.</h2>
-        <p>BHARASENA · 11—13 DESEMBER 2026</p>
-        <button class="seal-hold" type="button" aria-label="Buka undangan">
-          <svg class="seal-ring" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor">
-            <circle cx="60" cy="60" r="53" stroke-width="1" opacity=".25" />
-            <circle class="seal-progress" cx="60" cy="60" r="53" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
-          </svg>
-          <span class="seal-wax" aria-hidden="true">B</span>
-          <span class="seal-hold__label">Tekan untuk membuka</span>
-        </button>
-      </div>
-      <div class="seal-card-back" aria-hidden="true"><span>B</span></div>
+    <div class="seal-card">
+      <span class="seal-card__eyebrow">SEBUAH UNDANGAN</span>
+      <h2 id="seal-title">Untuk malam<br>yang kita rayakan.</h2>
+      <p>BHARASENA · 11—13 DESEMBER 2026</p>
+      <button class="seal-hold" type="button" aria-label="Buka undangan">
+        <svg class="seal-ring" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor">
+          <circle cx="60" cy="60" r="53" stroke-width="1" opacity=".25" />
+          <circle class="seal-progress" cx="60" cy="60" r="53" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+        </svg>
+        <span class="seal-wax" aria-hidden="true">B</span>
+        <span class="seal-hold__label">Tekan dan tahan untuk membuka</span>
+      </button>
     </div>`;
   document.body.append(gate);
   const oldFocus = document.activeElement;
@@ -354,66 +351,61 @@ function initSeal() {
   const previousOverflow = document.body.style.overflow;
   document.body.style.overflow = 'hidden';
   const hold = $('.seal-hold', gate);
-  let closing = false;
+  const progress = $('.seal-progress', hold);
+  let holding: Animation | null = null;
 
-  async function openInvitation() {
-    if (closing) return;
-    closing = true;
-    try {
-      if (!reduceMotion()) {
-        const progress = $('.seal-progress', hold);
-        await progress.animate([{ strokeDashoffset: '1' }, { strokeDashoffset: '0' }], {
-          duration: 480, easing: 'ease-out', fill: 'forwards',
-        }).finished;
-        const card = $('.seal-flight', gate);
-        const fullTurn = 2 * Math.PI;
-        let angle = Math.random() * fullTurn;
-        try {
-          const lastAngle = sessionStorage.getItem('bharasena-seal-angle');
-          if (lastAngle !== null && Number.isFinite(Number(lastAngle))) {
-            const minimumTurn = Math.PI / 3;
-            angle = (Number(lastAngle) + minimumTurn + Math.random() * (fullTurn - 2 * minimumTurn)) % fullTurn;
-          }
-          sessionStorage.setItem('bharasena-seal-angle', String(angle));
-        } catch { /* Use the random angle if storage is unavailable. */ }
-        const directionX = Math.cos(angle);
-        const directionY = Math.sin(angle);
-        const distance = Math.min(
-          (innerWidth + card.offsetWidth) / (2 * Math.abs(directionX)),
-          (innerHeight + card.offsetHeight) / (2 * Math.abs(directionY)),
-        );
-        const x = directionX * distance;
-        const y = directionY * distance;
-        const duration = 1850 + Math.random() * 320;
-        const flip = Math.random() < .5 ? -360 : 360;
-        const roll = (8 + Math.random() * 10) * Math.sign(flip);
-        const lift = Math.min(92, innerHeight * .13);
-        const breeze = Math.min(innerWidth, innerHeight) * (.04 + Math.random() * .05);
-        const frames = Array.from({ length: 33 }, (_, index) => {
-          const t = index / 32;
-          const glide = t * t * t;
-          const billow = Math.sin(Math.PI * t);
-          const sway = Math.sin(2 * Math.PI * t) * billow * breeze;
-          const flipProgress = clamp((t - .08) / .74, 0, 1);
-          const pitch = flip * flipProgress ** 2 * (3 - 2 * flipProgress);
-          return {
-            offset: t,
-            transform: `perspective(1200px) translate3d(${x * glide - directionY * sway}px, ${y * glide - lift * billow + directionX * sway}px, 0) rotate(${roll * billow}deg) rotateY(${12 * billow}deg) rotateX(${pitch}deg) scale(${1 + .045 * billow - .18 * glide})`,
-          };
-        });
-        const flight = card.animate(frames, { duration, fill: 'forwards' });
-        gate.animate([{ opacity: 1 }, { opacity: 1, offset: .63 }, { opacity: 0 }], { duration, fill: 'forwards' });
-        await flight.finished;
-      }
-    } finally {
-      gate.remove();
-      siblings.forEach((child, i) => { child.inert = previousInert[i]; });
-      document.body.style.overflow = previousOverflow;
-      if (oldFocus instanceof HTMLElement && oldFocus !== document.body && oldFocus.isConnected) oldFocus.focus();
-      else { const main = $('main'); if (main) { main.tabIndex = -1; main.focus({ preventScroll: true }); } }
-    }
+  function openInvitation() {
+    gate.remove();
+    siblings.forEach((child, i) => { child.inert = previousInert[i]; });
+    document.body.style.overflow = previousOverflow;
+    if (oldFocus instanceof HTMLElement && oldFocus !== document.body && oldFocus.isConnected) oldFocus.focus();
+    else { const main = $('main'); if (main) { main.tabIndex = -1; main.focus({ preventScroll: true }); } }
   }
-  hold.addEventListener('click', openInvitation);
+
+  function startHold() {
+    if (holding) return;
+    gate.classList.add('is-holding');
+    const animation = progress.animate([{ strokeDashoffset: '1' }, { strokeDashoffset: '0' }], {
+      duration: 650,
+      easing: reduceMotion() ? 'steps(1, end)' : 'linear',
+      fill: 'forwards',
+    });
+    holding = animation;
+    animation.finished.then(() => {
+      if (holding === animation) openInvitation();
+    }, () => { /* Releasing early cancels the animation. */ });
+  }
+
+  function cancelHold() {
+    holding?.cancel();
+    holding = null;
+    gate.classList.remove('is-holding');
+  }
+
+  hold.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    hold.setPointerCapture(event.pointerId);
+    startHold();
+  });
+  hold.addEventListener('lostpointercapture', cancelHold);
+  hold.addEventListener('pointerup', (event) => { if (event.isPrimary) cancelHold(); });
+  hold.addEventListener('pointercancel', (event) => { if (event.isPrimary) cancelHold(); });
+  hold.addEventListener('contextmenu', (event) => event.preventDefault());
+  hold.addEventListener('keydown', (event) => {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    event.preventDefault();
+    if (!event.repeat) startHold();
+  });
+  hold.addEventListener('keyup', (event) => {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    event.preventDefault();
+    cancelHold();
+  });
+  hold.addEventListener('blur', cancelHold);
+  hold.addEventListener('click', (event) => {
+    // Assistive technology can activate a button without pointer or key events.
+    if (event.detail === 0 && !holding) openInvitation();
+  });
   gate.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       event.preventDefault();
