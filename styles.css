@@ -1746,6 +1746,14 @@ img { max-width: 100%; }
 .music-panel { inset: 0; margin: auto; width: min(400px, calc(100vw - 48px)); max-height: min(680px, 82dvh); }
 .music-panel::backdrop { background: rgba(10, 4, 7, .5); }
 .music-panel:not(:popover-open) { display: none; }
+@media (min-width: 768px) {
+  .music-panel { width: min(580px, calc(100vw - 48px)); }
+  .music-panel .music-intro { margin-block: 10px 14px; }
+  .music-panel .music-tracks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .music-panel .music-track { min-height: 58px; padding: 8px 10px; align-content: center; }
+  .music-panel .music-track:last-child:nth-child(odd) { grid-column: auto; width: 100%; }
+  .music-panel .music-track__number { display: none; }
+}
 @media (max-width: 767px) {
   .music-panel { width: min(400px, calc(100vw - 28px)); max-height: 86dvh; padding: 14px; }
   .music-panel .music-intro { grid-template-columns: 1fr; margin-block: 8px 12px; }
