@@ -1768,15 +1768,21 @@ img { max-width: 100%; }
   .music-panel__top { position: sticky; z-index: 2; top: -16px; margin: -16px -16px 0; padding: 12px 16px; background: #170c10; border-bottom: 1px solid var(--rule); }
   .music-close { width: 44px; height: 44px; }
   .music-intro, .music-panel:has(.music-console) .music-intro { margin-block: 18px; }
-  .music-tracks, .music-panel:has(.music-console) .music-tracks { flex: 1 1 auto; min-height: 0; grid-template-columns: 1fr; gap: 4px; overflow-y: auto; padding-right: 2px; }
+  .music-tracks, .music-panel:has(.music-console) .music-tracks { flex: 1 1 auto; min-height: 56px; grid-template-columns: 1fr; gap: 4px; overflow-y: auto; padding-right: 2px; }
   .music-track, .music-panel:has(.music-console) .music-track { grid-template-columns: minmax(0, 1fr) 30px; align-content: center; gap: 12px; min-height: 56px; padding: 9px 10px; }
   .music-track:last-child:nth-child(odd) { grid-column: auto; width: 100%; }
   .music-track__copy { grid-column: 1; overflow-wrap: anywhere; }
   .music-track__play { grid-column: 2; }
   .music-track__copy small { display: none; }
-  .music-player { position: sticky; bottom: -16px; z-index: 1; }
+  .music-panel > :not(.music-tracks) { flex-shrink: 0; }
+  .music-volume { min-width: 0; }
+  .music-volume__slider { min-width: 0; }
   .music-panel__foot { margin-top: 12px; line-height: 1.5; }
-  .music-panel:popover-open { display: flex; }
+  .music-panel:popover-open { display: flex; overflow-y: auto; }
+}
+@media (max-width: 767px) and (max-height: 650px) {
+  .music-panel:has(.music-console) .music-intro,
+  .music-panel:has(.music-console) .music-panel__foot { display: none; }
 }
 
 /* A theatre bill under a warm, dust-filled spotlight. */
