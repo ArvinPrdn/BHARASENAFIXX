@@ -140,11 +140,12 @@ function rundownPanel(content, day, fallback) {
   if (!published.length) return fallback;
   const summary = fallback.match(/<div class="programme-summary">.*?<\/div>/su)?.[0] || '';
   const matchesFeatured = {
+    '11': (item) => /^talkshow islam$/iu.test(item.title.trim()),
     '12': (item) => /colou?r\s*fest/iu.test(item.title) && /dj/iu.test(item.title),
     '13': (item) => /konser/iu.test(item.title) && /budi doremi/iu.test(item.title + ' ' + item.description),
   }[day];
   const featured = matchesFeatured && published.find(matchesFeatured);
-  const spotlight = day !== '12' || featured
+  const spotlight = (day !== '11' && day !== '12') || featured
     ? fallback.match(/<!-- slot:programme-spotlight:start -->.*?<!-- slot:programme-spotlight:end -->/su)?.[0]
     : '';
   const definitions = programme.find((item) => item.day === day)?.groups || [];

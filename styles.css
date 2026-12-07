@@ -747,7 +747,6 @@ img { max-width: 100%; }
   .day-tab { flex-direction: column; align-items: center; gap: 4px; min-height: 61px; padding: 9px 4px; }
   .day-tab__date { font-size: 11px; }
   .day-panel { grid-template-columns: minmax(0, 1fr); grid-template-areas: "summary" "portrait" "agenda"; gap: 16px; padding-top: 18px; }
-  #panel-11 { grid-template-areas: "summary" "agenda"; }
   .day-panel.has-sessions { grid-template-areas: "sessions" "summary" "portrait" "agenda"; grid-template-rows: auto; }
   .day-panel.has-sessions.is-night { grid-template-areas: "sessions" "summary" "agenda"; grid-template-rows: auto; }
   .programme-date { margin-bottom: 6px; font-size: 11px; }

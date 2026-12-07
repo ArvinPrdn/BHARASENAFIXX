@@ -271,9 +271,21 @@
                 <p class="programme-date">Jumat, 11 Desember</p>
                 <h3>Taruna Bakti &amp; Kegiatan Keagamaan</h3>
               </div>
+              <!-- slot:programme-spotlight:start -->
+              <article class="speaker-spotlight" aria-labelledby="day-one-talkshow-title">
+                <figure class="speaker-spotlight__portrait">
+                  <img src="assets/zaenul-mustofa-cutout.png" width="225" height="225" alt="" loading="lazy" decoding="async">
+                </figure>
+                <div class="speaker-spotlight__copy">
+                  <p class="speaker-spotlight__session">Talkshow Islam</p>
+                  <h4 class="speaker-spotlight__name" id="day-one-talkshow-title">Ust. Zaenul Mustofa</h4>
+                  <p class="speaker-spotlight__time">19.35–20.40 <small>WIB</small></p>
+                </div>
+              </article>
+              <!-- slot:programme-spotlight:end -->
               <div class="programme-details">
                 <div class="programme-session" id="programme-11-2" role="group" aria-labelledby="programme-11-2-title">
-                  <h4 id="programme-11-2-title">Pagi</h4>
+                  <h4 id="programme-11-2-title">Taruna Bakti &amp; Kegiatan Keagamaan</h4>
                   <ol class="programme-agenda" role="list">
                     <li>
                       <span class="programme-agenda__time">06.00–06.15</span>
@@ -290,6 +302,58 @@
                     <li>
                       <span class="programme-agenda__time">12.00–12.45</span>
                       <div><h5>Doa bersama</h5><p>Seluruh TB 6 di tempat ibadah masing-masing</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">16.50–17.00</span>
+                      <div><h5>Apel makan malam</h5><p>Pelaksanaan per batalyon TB</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">17.00–17.20</span>
+                      <div><h5>Makan malam</h5><p>Pelaksanaan makan malam di Rukan</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">17.20–17.25</span>
+                      <div><h5>Pergeseran salat Maghrib</h5><p>Pelaksanaan ibadah di masjid bagi Muslim</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">17.25–17.40</span>
+                      <div><h5>Ibadah salat Maghrib</h5><p>Pelaksanaan ibadah di Lapangan Tribrata</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">17.40–18.50</span>
+                      <div><h5>Hadrah dan Istighosah</h5><p>Pelaksanaan hadrah di Lapangan Tribrata</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">18.50–19.00</span>
+                      <div><h5>Ibadah salat Isya</h5><p>Pelaksanaan ibadah di Lapangan Tribrata</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">19.00–19.05</span>
+                      <div><h5>Pergeseran ke Lapangan Tribrata</h5><p>Pergeseran talkshow</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">19.05–19.10</span>
+                      <div><h5>Pembukaan</h5><p>MC dan host</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">19.10–19.15</span>
+                      <div><h5>Sambutan kepala sekolah</h5><p>Dr. Elis Santi, M.Pd.</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">19.15–19.20</span>
+                      <div><h5>Sambutan komite</h5><p>Komite yang mewakili</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">19.20–19.35</span>
+                      <div><h5>Santunan anak yatim</h5><p>Santunan anak yatim</p></div>
+                    </li>
+                    <li class="programme-agenda__featured">
+                      <span class="programme-agenda__time">19.35–20.40</span>
+                      <div><h5>Talkshow Islam</h5><p>Ust. Zaenul Mustofa</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">20.40–21.00</span>
+                      <div><h5>Doa bersama dan penutupan</h5><p>Doa bersama secara Islam</p></div>
                     </li>
                   </ol>
                 </div>
@@ -751,6 +815,10 @@
               <section id="event-map-day-1" role="tabpanel" aria-labelledby="event-map-tab-1">
                 <article class="event-map-entry" id="map-donor">
                   <h3>Donor Darah</h3>
+                <div class="event-map-activities" role="group" aria-label="Pilih kegiatan Jumat" hidden>
+                  <button type="button" aria-pressed="true" aria-controls="map-donor">Pagi · Donor Darah</button>
+                  <button type="button" aria-pressed="false" aria-controls="map-talkshow">Malam · Talkshow Islam</button>
+                </div>
                   <p>Ruang PBNK · Pagi</p>
                   <button class="event-map-preview" type="button" data-enlarge-map aria-label="Perbesar denah Donor Darah">
                     <img src="assets/denah-acara/day-1-donor-darah.svg" width="4500" height="3000" loading="lazy" decoding="async" alt="Denah Ruang PBNK dengan pintu masuk dan keluar, area registrasi, ruang tunggu, bilik pemeriksaan, dan lima bilik donor.">
@@ -762,6 +830,17 @@
                 </article>
               </section>
               <section id="event-map-day-2" role="tabpanel" aria-labelledby="event-map-tab-2" tabindex="0" hidden>
+                <article class="event-map-entry" id="map-talkshow">
+                  <h3>Talkshow Islam</h3>
+                  <p>Lapangan Tribrata · Malam</p>
+                  <button class="event-map-preview" type="button" data-enlarge-map aria-label="Perbesar denah Talkshow Islam">
+                    <img src="assets/denah-acara/day-1-talkshow.svg" width="4500" height="3000" loading="lazy" decoding="async" alt="Denah Lapangan Tribrata yang menunjukkan panggung, pintu masuk, area VVIP, serta posisi taruna dan taruni.">
+                    <span>Perbesar denah</span>
+                  </button>
+                  <div class="event-map-actions">
+                    <a class="letter-map-link" href="assets/denah-acara/day-1-talkshow.svg" download aria-label="Unduh denah Talkshow Islam">Unduh denah</a>
+                  </div>
+                </article>
                 <div class="event-map-activities" role="group" aria-label="Pilih kegiatan Sabtu" hidden>
                   <button type="button" aria-pressed="true" aria-controls="map-colour-festival">Pagi · Colour Festival</button>
                   <button type="button" aria-pressed="false" aria-controls="map-intimate">Malam · Intimate</button>
@@ -885,7 +964,7 @@
               <div class="letter-content letter-details">
                 <div class="busana-guidelines">
                   <dl>
-                    <div><dt><time datetime="2026-12-11">11 Desember</time></dt><dd><p><strong>Pagi:</strong> polo resimen.</p></dd></div>
+                    <div><dt><time datetime="2026-12-11">11 Desember</time></dt><dd><p><strong>Pagi:</strong> polo resimen.</p><p><strong>Malam:</strong> busana muslim atau pakaian bebas rapi.</p></dd></div>
                     <div><dt><time datetime="2026-12-12">12 Desember</time></dt><dd><p><strong>Pagi:</strong> atasan putih polos.</p><p><strong>Malam:</strong> seragam PDSUS berjas Taruna Bhayangkara.</p></dd></div>
                     <div><dt><time datetime="2026-12-13">13 Desember</time></dt><dd><p>Baju Prom Night dan semi PDL.</p></dd></div>
                   </dl>
