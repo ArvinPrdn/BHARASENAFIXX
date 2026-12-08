@@ -271,21 +271,13 @@
                 <p class="programme-date">Jumat, 11 Desember</p>
                 <h3>Taruna Bakti &amp; Kegiatan Keagamaan</h3>
               </div>
-              <!-- slot:programme-spotlight:start -->
-              <article class="speaker-spotlight" aria-labelledby="day-one-talkshow-title">
-                <figure class="speaker-spotlight__portrait">
-                  <img src="assets/zaenul-mustofa-cutout.png" width="225" height="225" alt="" loading="lazy" decoding="async">
-                </figure>
-                <div class="speaker-spotlight__copy">
-                  <p class="speaker-spotlight__session">Talkshow Islam</p>
-                  <h4 class="speaker-spotlight__name" id="day-one-talkshow-title">Ust. Zaenul Mustofa</h4>
-                  <p class="speaker-spotlight__time">19.35–20.40 <small>WIB</small></p>
-                </div>
-              </article>
-              <!-- slot:programme-spotlight:end -->
+              <div class="programme-session-tabs" role="tablist" aria-label="Pilih sesi 11 Desember">
+                <button type="button" role="tab" id="session-11-1" aria-controls="programme-11-1" aria-selected="true" tabindex="0">Pagi</button>
+                <button type="button" role="tab" id="session-11-2" aria-controls="programme-11-2" aria-selected="false" tabindex="-1">Malam</button>
+              </div>
               <div class="programme-details">
-                <div class="programme-session" id="programme-11-2" role="group" aria-labelledby="programme-11-2-title">
-                  <h4 id="programme-11-2-title">Taruna Bakti &amp; Kegiatan Keagamaan</h4>
+                <div class="programme-session" id="programme-11-1" role="tabpanel" aria-labelledby="session-11-1" tabindex="0">
+                  <h4 id="programme-11-1-title">Pagi · Taruna Bakti</h4>
                   <ol class="programme-agenda" role="list">
                     <li>
                       <span class="programme-agenda__time">06.00–06.15</span>
@@ -299,61 +291,30 @@
                       <span class="programme-agenda__time">07.00–selesai</span>
                       <div><h5>Donor Darah</h5><p>Seluruh masyarakat SMADATARA · Ruang PBNK</p></div>
                     </li>
-                    <li>
-                      <span class="programme-agenda__time">12.00–12.45</span>
-                      <div><h5>Doa bersama</h5><p>Seluruh TB 6 di tempat ibadah masing-masing</p></div>
-                    </li>
-                    <li>
-                      <span class="programme-agenda__time">16.50–17.00</span>
-                      <div><h5>Apel makan malam</h5><p>Pelaksanaan per batalyon TB</p></div>
-                    </li>
+                  </ol>
+                </div>
+                <div class="programme-session" id="programme-11-2" role="tabpanel" aria-labelledby="session-11-2" tabindex="0">
+                  <h4 id="programme-11-2-title">Malam · Kegiatan Keagamaan</h4>
+                  <ol class="programme-agenda" role="list">
                     <li>
                       <span class="programme-agenda__time">17.00–17.20</span>
-                      <div><h5>Makan malam</h5><p>Pelaksanaan makan malam di Rukan</p></div>
+                      <div><h5>Apel makan malam dan makan malam</h5><p>Dilaksanakan per batalyon</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">17.20–17.25</span>
-                      <div><h5>Pergeseran salat Maghrib</h5><p>Pelaksanaan ibadah di masjid bagi Muslim</p></div>
+                      <span class="programme-agenda__time">17.20–17.35</span>
+                      <div><h5>Pergeseran ibadah</h5><p>Islam di Lapangan Tribrata, nonmuslim di tempat ibadah masing-masing</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">17.25–17.40</span>
-                      <div><h5>Ibadah salat Maghrib</h5><p>Pelaksanaan ibadah di Lapangan Tribrata</p></div>
+                      <span class="programme-agenda__time">17.35–17.50</span>
+                      <div><h5>Ibadah salat Maghrib</h5><p>Lapangan Tribrata</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">17.40–18.50</span>
-                      <div><h5>Hadrah dan Istighosah</h5><p>Pelaksanaan hadrah di Lapangan Tribrata</p></div>
+                      <span class="programme-agenda__time">17.50–19.00</span>
+                      <div><h5>Doa bersama dan refleksi akhir tahun</h5><p>Tempat ibadah masing-masing</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">18.50–19.00</span>
-                      <div><h5>Ibadah salat Isya</h5><p>Pelaksanaan ibadah di Lapangan Tribrata</p></div>
-                    </li>
-                    <li>
-                      <span class="programme-agenda__time">19.00–19.05</span>
-                      <div><h5>Pergeseran ke Lapangan Tribrata</h5><p>Pergeseran talkshow</p></div>
-                    </li>
-                    <li>
-                      <span class="programme-agenda__time">19.05–19.10</span>
-                      <div><h5>Pembukaan</h5><p>MC dan host</p></div>
-                    </li>
-                    <li>
-                      <span class="programme-agenda__time">19.10–19.15</span>
-                      <div><h5>Sambutan kepala sekolah</h5><p>Dr. Elis Santi, M.Pd.</p></div>
-                    </li>
-                    <li>
-                      <span class="programme-agenda__time">19.15–19.20</span>
-                      <div><h5>Sambutan komite</h5><p>Komite yang mewakili</p></div>
-                    </li>
-                    <li>
-                      <span class="programme-agenda__time">19.20–19.35</span>
-                      <div><h5>Santunan anak yatim</h5><p>Santunan anak yatim</p></div>
-                    </li>
-                    <li class="programme-agenda__featured">
-                      <span class="programme-agenda__time">19.35–20.40</span>
-                      <div><h5>Talkshow Islam</h5><p>Ust. Zaenul Mustofa</p></div>
-                    </li>
-                    <li>
-                      <span class="programme-agenda__time">20.40–21.00</span>
-                      <div><h5>Doa bersama dan penutupan</h5><p>Doa bersama secara Islam</p></div>
+                      <span class="programme-agenda__time">19.00–21.00</span>
+                      <div><h5>Kegiatan kepengasuhan</h5><p>Resimen Bharawira</p></div>
                     </li>
                   </ol>
                 </div>
@@ -363,12 +324,12 @@
               <div class="programme-summary">
                 <p class="programme-date">Sabtu, 12 Desember</p>
                 <h3>Colour Festival &amp; Intimate</h3>
-                <p class="programme-meta">06.00–21.35 WIB</p>
+                <p class="programme-meta">06.00–21.45 WIB</p>
               </div>
-                <div class="programme-session-tabs" role="tablist" aria-label="Pilih sesi 12 Desember">
-                  <button type="button" role="tab" id="session-12-1" aria-controls="programme-12-1" aria-selected="true" tabindex="0">Pagi</button>
-                  <button type="button" role="tab" id="session-12-2" aria-controls="programme-12-2" aria-selected="false" tabindex="-1">Malam</button>
-                </div>
+              <div class="programme-session-tabs" role="tablist" aria-label="Pilih sesi 12 Desember">
+                <button type="button" role="tab" id="session-12-1" aria-controls="programme-12-1" aria-selected="true" tabindex="0">Pagi</button>
+                <button type="button" role="tab" id="session-12-2" aria-controls="programme-12-2" aria-selected="false" tabindex="-1">Malam</button>
+              </div>
               <!-- slot:programme-spotlight:start -->
               <article class="speaker-spotlight speaker-spotlight--dj" aria-labelledby="day-two-dj-name">
                 <figure class="speaker-spotlight__portrait">
@@ -399,7 +360,7 @@
                     </li>
                     <li>
                       <span class="programme-agenda__time">07.15–07.20</span>
-                      <div><h5>Pembukaan</h5><p>Dibuka oleh MC</p></div>
+                      <div><h5>Pembukaan</h5><p>MC</p></div>
                     </li>
                     <li>
                       <span class="programme-agenda__time">07.20–07.50</span>
@@ -411,7 +372,7 @@
                     </li>
                     <li class="programme-agenda__featured">
                       <span class="programme-agenda__time">07.55–09.00</span>
-                      <div><h5>Colour Festival dan DJ</h5><p>DJ Mareth · Lapangan Catur Prasetya</p></div>
+                      <div><h5>Colour Festival &amp; DJ</h5><p>DJ Mareth · Lapangan Catur Prasetya</p></div>
                     </li>
                     <li>
                       <span class="programme-agenda__time">09.00–09.10</span>
@@ -424,54 +385,54 @@
                   <ol class="programme-agenda" role="list">
                     <li>
                       <span class="programme-agenda__time">19.00–19.15</span>
-                      <div><h5>Prosesi masuk tamu undangan</h5><p>Katga mengambil posisi (balyra dan terompet), diiringi MC</p></div>
+                      <div><h5>Prosesi masuk tamu undangan</h5><p>Katga mengambil posisi (Balyra dan terompet), diiringi MC</p></div>
                     </li>
                     <li>
                       <span class="programme-agenda__time">19.15–19.30</span>
-                      <div><h5>Prosesi masuk taruna dan taruni</h5><p>Katga mengambil posisi (balyra dan terompet) serta MC</p></div>
+                      <div><h5>Prosesi masuk taruna dan taruni</h5><p>Katga mengambil posisi (Balyra dan terompet), diiringi MC</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">19.30–19.35</span>
-                      <div><h5>Indonesia Raya</h5><p>Operator</p></div>
-                    </li>
-                    <li>
-                      <span class="programme-agenda__time">19.35–19.40</span>
-                      <div><h5>Doa</h5><p>Petugas doa</p></div>
+                      <span class="programme-agenda__time">19.30–19.40</span>
+                      <div><h5>Indonesia Raya dan Mars SMADATARA</h5><p>Operator</p></div>
                     </li>
                     <li>
                       <span class="programme-agenda__time">19.40–19.45</span>
-                      <div><h5>Pembukaan</h5><p>MC</p></div>
+                      <div><h5>Doa</h5><p>Petugas doa</p></div>
                     </li>
                     <li>
                       <span class="programme-agenda__time">19.45–19.50</span>
+                      <div><h5>Pembukaan</h5><p>MC</p></div>
+                    </li>
+                    <li>
+                      <span class="programme-agenda__time">19.50–19.55</span>
                       <div><h5>Sambutan ketua pelaksana</h5><p>Gilbert Emmanuelle</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">19.50–20.00</span>
+                      <span class="programme-agenda__time">19.55–20.10</span>
                       <div><h5>Sambutan koordinator pengasuh</h5><p>Kompol Akhmad Ali Masduki, S.H., M.H.</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">20.00–20.15</span>
-                      <div><h5>GWC dan Katga sekaligus penyerahan cinderamata</h5><p>Katga, pasukan lilin, dan penyerahan cinderamata</p></div>
+                      <span class="programme-agenda__time">20.10–20.25</span>
+                      <div><h5>GWC dan Katga sekaligus penyerahan cenderamata</h5><p>Katga, pasukan lilin, dan penyerahan cenderamata</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">20.15–20.25</span>
+                      <span class="programme-agenda__time">20.25–20.35</span>
                       <div><h5>Sambutan kepala sekolah</h5><p>Dr. Elis Santi, M.Pd.</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">20.25–20.30</span>
+                      <span class="programme-agenda__time">20.35–20.40</span>
                       <div><h5>Peluncuran lagu batalyon</h5><p>Perwakilan TB 6</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">20.30–20.45</span>
+                      <span class="programme-agenda__time">20.40–20.55</span>
                       <div><h5>Selayang pandang</h5><p>Operator</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">20.45–21.30</span>
+                      <span class="programme-agenda__time">20.55–21.40</span>
                       <div><h5>Makan bersama dan pertunjukan (film dan drama musikal)</h5><p>Seluruh tamu undangan serta perwakilan TB 7 dan 8</p></div>
                     </li>
                     <li>
-                      <span class="programme-agenda__time">21.30–21.35</span>
+                      <span class="programme-agenda__time">21.40–21.45</span>
                       <div><h5>Penutupan</h5><p>MC</p></div>
                     </li>
                   </ol>
@@ -815,10 +776,6 @@
             </header>
             <div class="letter-content letter-details">
               <section id="event-map-day-1" role="tabpanel" aria-labelledby="event-map-tab-1">
-                <div class="event-map-activities" role="group" aria-label="Pilih kegiatan Jumat" hidden>
-                  <button type="button" aria-pressed="true" aria-controls="map-donor">Pagi · Donor Darah</button>
-                  <button type="button" aria-pressed="false" aria-controls="map-talkshow">Malam · Talkshow Islam</button>
-                </div>
                 <article class="event-map-entry" id="map-donor">
                   <h3>Donor Darah</h3>
                   <p>Ruang PBNK · Pagi</p>
@@ -828,17 +785,6 @@
                   </button>
                   <div class="event-map-actions">
                     <a class="letter-map-link" href="assets/denah-acara/day-1-donor-darah.svg" download aria-label="Unduh denah Donor Darah">Unduh denah</a>
-                  </div>
-                </article>
-                <article class="event-map-entry" id="map-talkshow">
-                  <h3>Talkshow Islam</h3>
-                  <p>Lapangan Tribrata · Malam</p>
-                  <button class="event-map-preview" type="button" data-enlarge-map aria-label="Perbesar denah Talkshow Islam">
-                    <img src="assets/denah-acara/day-1-talkshow.svg" width="4500" height="3000" loading="lazy" decoding="async" alt="Denah Lapangan Tribrata yang menunjukkan panggung, pintu masuk, area VVIP, serta posisi taruna dan taruni.">
-                    <span>Perbesar denah</span>
-                  </button>
-                  <div class="event-map-actions">
-                    <a class="letter-map-link" href="assets/denah-acara/day-1-talkshow.svg" download aria-label="Unduh denah Talkshow Islam">Unduh denah</a>
                   </div>
                 </article>
               </section>
@@ -979,7 +925,7 @@
               <div class="letter-content letter-details">
                 <div class="busana-guidelines">
                   <dl>
-                    <div><dt><time datetime="2026-12-11">11 Desember</time></dt><dd><p><strong>Pagi:</strong> polo resimen.</p><p><strong>Malam:</strong> busana muslim atau pakaian bebas rapi.</p></dd></div>
+                    <div><dt><time datetime="2026-12-11">11 Desember</time></dt><dd><p><strong>Pagi:</strong> polo resimen.</p></dd></div>
                     <div><dt><time datetime="2026-12-12">12 Desember</time></dt><dd><p><strong>Pagi:</strong> atasan putih polos.</p><p><strong>Malam:</strong> seragam PDSUS berjas Taruna Bhayangkara.</p></dd></div>
                     <div><dt><time datetime="2026-12-13">13 Desember</time></dt><dd><p>Baju Prom Night dan semi PDL.</p></dd></div>
                   </dl>
