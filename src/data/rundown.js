@@ -62,17 +62,31 @@ export const programme = [
             "end": "17:50"
           },
           {
-            "time": "17.50–19.00",
-            "title": "Doa bersama dan refleksi akhir tahun",
-            "description": "Tempat ibadah masing-masing",
-            "start": "17:50",
-            "end": "19:00"
+            "time": "17.55–18.55",
+            "title": "Hadrah dan Istighosah",
+            "description": "Tim hadrah dan ustaz",
+            "start": "17:55",
+            "end": "18:55"
           },
           {
-            "time": "19.00–21.00",
-            "title": "Kegiatan kepengasuhan",
+            "time": "18.55–19.10",
+            "title": "Salat Isya",
+            "description": "Lapangan Tribrata",
+            "start": "18:55",
+            "end": "19:10"
+          },
+          {
+            "time": "19.10–19.30",
+            "title": "Santunan anak yatim",
+            "description": "",
+            "start": "19:10",
+            "end": "19:30"
+          },
+          {
+            "time": "19.30–21.00",
+            "title": "Ceramah",
             "description": "Resimen Bharawira",
-            "start": "19:00",
+            "start": "19:30",
             "end": "21:00"
           }
         ]
@@ -212,8 +226,8 @@ export const programme = [
           },
           {
             "time": "20.25–20.35",
-            "title": "Sambutan kepala sekolah",
-            "description": "Dr. Elis Santi, M.Pd.",
+            "title": "Sambutan wakil kepala sekolah",
+            "description": "Wakil kepala sekolah",
             "start": "20:25",
             "end": "20:35"
           },
@@ -277,8 +291,8 @@ export const programme = [
           },
           {
             "time": "19.35–19.40",
-            "title": "Sambutan kepala sekolah",
-            "description": "Dr. Elis Santi, M.Pd.",
+            "title": "Sambutan wakil kepala sekolah",
+            "description": "Wakil kepala sekolah",
             "start": "19:35",
             "end": "19:40"
           },
