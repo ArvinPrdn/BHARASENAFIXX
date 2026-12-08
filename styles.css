@@ -476,7 +476,28 @@ img { max-width: 100%; }
 
 .programme-details { grid-area: agenda; min-width: 0; }
 .bazar-schedule { width: min(1140px, 100%); margin: 32px auto 0; padding: 14px 18px; border: 1px solid var(--rule); }
-.bazar-schedule summary { padding-block: 8px; color: var(--champagne); cursor: pointer; font: 500 1.4rem var(--display); }
+.bazar-schedule summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding-block: 8px; list-style: none; color: var(--champagne); cursor: pointer; font: 500 1.4rem var(--display); }
+.bazar-schedule summary::-webkit-details-marker { display: none; }
+.bazar-schedule summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-inline: 5px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.bazar-schedule[open] summary { margin-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.bazar-schedule[open] summary::after { transform: translateY(2px) rotate(225deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .bazar-schedule summary::after { transition: transform 240ms cubic-bezier(.2, .75, .25, 1); }
+  .bazar-schedule[open] > :not(summary) { animation: bazar-schedule-reveal 260ms ease-out both; }
+  @keyframes bazar-schedule-reveal {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
 .bazar-schedule p { margin: 4px 0 12px; color: var(--muted); font-size: 14px; }
 .bazar-map-trigger { min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--champagne); text-decoration: underline; text-underline-offset: 4px; }
 .bazar-schedule__days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px; }
