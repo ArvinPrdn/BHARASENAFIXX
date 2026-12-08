@@ -4,7 +4,7 @@ const mapDialog = document.querySelector('#event-maps');
 const mapTrigger = document.querySelector('.event-map-trigger');
 const bazarTrigger = document.querySelector('.bazar-map-trigger');
 const bazarSchedule = document.querySelector('#jadwal-bazar');
-const bazarScheduleLink = document.querySelector('.prom-guide__schedule-link');
+const bazarScheduleLink = document.querySelector('.prom-guide__schedule-link[href="#jadwal-bazar"]');
 
 bazarScheduleLink?.addEventListener('click', () => {
   bazarSchedule.open = true;

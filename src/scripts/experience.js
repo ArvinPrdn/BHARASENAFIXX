@@ -862,6 +862,9 @@ function initRundown() {
   }
 
   wireTabs($$('.day-tab[data-day]', layout), panels);
+  $('[data-guide-attendance]')?.addEventListener('click', () => {
+    $('#tab-11', layout)?.click();
+  });
   layout.classList.add('is-interactive');
   refreshMotion = initRundownMotion(layout);
   refreshMotion();
@@ -1359,8 +1362,10 @@ function initEnvelopes() {
       } else await rollUpLetter(busanaDialog);
       closingBusana = false;
     };
-    const openBusana = () => {
+    let busanaOpener = busanaCard;
+    const openBusana = (opener = busanaCard) => {
       if (busanaDialog.open) return;
+      busanaOpener = opener;
       summary.hidden = false;
       catalogue.hidden = true;
       switchingBusana = false;
@@ -1372,7 +1377,9 @@ function initEnvelopes() {
       busanaCard.setAttribute('aria-expanded', 'true');
       document.body.classList.add('busana-open');
     };
-    busanaCard.addEventListener('click', openBusana);
+    busanaCard.addEventListener('click', () => openBusana());
+    const guideBusana = $('[data-guide-busana]');
+    guideBusana?.addEventListener('click', () => openBusana(guideBusana));
     busanaCard.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openBusana(); }
     });
@@ -1386,7 +1393,7 @@ function initEnvelopes() {
       cancelMotions();
       switchingBusana = false;
       busanaCard.setAttribute('aria-expanded', 'false');
-      busanaCard.focus({ preventScroll: true });
+      busanaOpener.focus({ preventScroll: true });
     });
   }
   const performerEnvelope = $('.mini-envelope[data-envelope="performer"]');
