@@ -27,11 +27,11 @@ export const programme = [
             "end": null
           },
           {
-            "time": "07.00–selesai",
+            "time": "07.00–11.00",
             "title": "Donor Darah",
             "description": "Seluruh masyarakat SMADATARA · Ruang PBNK",
             "start": "07:00",
-            "end": null
+            "end": "11:00"
           }
         ]
       },
