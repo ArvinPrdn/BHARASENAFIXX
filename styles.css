@@ -985,6 +985,10 @@ img { max-width: 100%; }
 }
 .prom-guide__group strong { color: var(--ivory); font-weight: 650; }
 .prom-guide__group p { margin: 2px 0 0; color: var(--muted); line-height: 1.45; }
+.prom-guide__schedule-link { display: block; min-height: 44px; text-decoration: none; }
+.prom-guide__schedule-link span { display: block; margin-top: 2px; color: var(--muted); line-height: 1.45; }
+.prom-guide__schedule-link:is(:hover, :focus-visible, :active) :is(strong, span) { color: #ffe0a6; }
+.prom-guide__schedule-link:focus-visible { outline-offset: 4px; }
 @media (max-width: 680px) {
   .prom-guide__content::after { display: none; }
   .prom-guide__heading { display: grid; justify-content: start; }

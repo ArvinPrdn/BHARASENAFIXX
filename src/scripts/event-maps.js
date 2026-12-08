@@ -3,6 +3,18 @@ import { rollUpLetter } from './experience.js';
 const mapDialog = document.querySelector('#event-maps');
 const mapTrigger = document.querySelector('.event-map-trigger');
 const bazarTrigger = document.querySelector('.bazar-map-trigger');
+const bazarSchedule = document.querySelector('#jadwal-bazar');
+const bazarScheduleLink = document.querySelector('.prom-guide__schedule-link');
+
+bazarScheduleLink?.addEventListener('click', () => {
+  bazarSchedule.open = true;
+});
+function revealLinkedSchedule() {
+  if (location.hash === '#jadwal-bazar' && bazarSchedule) bazarSchedule.open = true;
+}
+window.addEventListener('hashchange', revealLinkedSchedule);
+revealLinkedSchedule();
+
 const mapContent = mapDialog.querySelector('.letter-content');
 const tabList = mapDialog.querySelector('[role="tablist"]');
 const tabs = [...tabList.querySelectorAll('[role="tab"]')];
