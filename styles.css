@@ -1282,6 +1282,47 @@ img { max-width: 100%; }
 .site-footer { position: relative; display: flex; justify-content: space-between; gap: 20px; padding: 26px 5vw; background: var(--footer-surface); color: var(--muted); font-size: 12px; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--champagne); text-decoration: none; }
 .site-footer a:hover, .site-footer a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.footer-credits-trigger {
+  appearance: none;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+  text-align: start;
+}
+.footer-credits-trigger::after { content: ''; position: absolute; inset: -15px -8px; }
+.footer-credits-trigger { position: relative; }
+.footer-credits-trigger:focus-visible { outline-offset: 4px; }
+.developer-credits {
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(18px, 5vw, 30px);
+  overflow: auto;
+  color: var(--ivory);
+  background: radial-gradient(ellipse at top right, #3d2028, transparent 72%), #1a1014;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 24px 72px #0009;
+}
+.developer-credits::backdrop { background: #090507bd; }
+.developer-credits__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.developer-credits__header h2 { margin: 0; font: 500 clamp(1.8rem, 7vw, 2.65rem)/1.1 var(--display); }
+.developer-credits__close { width: 44px; height: 44px; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--champagne); font: inherit; font-size: 24px; }
+.developer-credits__close:hover { background: #ffffff0d; }
+.developer-credits__list { display: grid; margin: 18px 0 0; padding: 0; list-style: none; }
+.developer-credits__list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-block: 14px; border-top: 1px solid var(--rule); }
+.developer-credits__list strong { font-weight: 600; }
+.developer-credits__list span { color: var(--champagne); font-size: .85rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .developer-credits[open] { animation: developer-credits-appear .22s ease-out both; }
+  @keyframes developer-credits-appear {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
 
 .countdown-caption { display: block; color: var(--champagne); font-size: 12px; font-weight: 700; letter-spacing: .16em; }
 .countdown-units { display: flex; gap: 10px; margin-top: 7px; }

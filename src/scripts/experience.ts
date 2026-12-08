@@ -2110,6 +2110,8 @@ function init() {
   initCard();
   initGalleryAndRain();
   initMusic();
+  const credits = document.querySelector<HTMLDialogElement>('#developer-credits');
+  document.querySelector('.footer-credits-trigger')?.addEventListener('click', () => credits?.showModal());
   initPerformer();
   initHeritage();
   initNavigation();

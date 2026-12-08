@@ -773,7 +773,21 @@
     </main>
 
     <nav class="mobile-dock" aria-label="Akses cepat"><a href="#rundown">Rundown</a><a href="#info-peserta">Info</a><a href="#undangan">Undangan</a><a href="#proposal">Proposal</a><a href="#dinding-pesan">Pesan</a></nav>
-    <footer class="site-footer"><span>BHARASENA © 2026</span><span>Batalyon Bhara Arsa Nawasena</span><a href="#hero">Kembali ke awal</a></footer>
+    <footer class="site-footer"><button type="button" class="footer-credits-trigger" aria-label="BHARASENA © 2026, buka kredit pengembang" aria-haspopup="dialog" aria-controls="developer-credits">BHARASENA © 2026</button><span>Batalyon Bhara Arsa Nawasena</span><a href="#hero">Kembali ke awal</a></footer>
+
+    <dialog class="developer-credits" id="developer-credits" aria-labelledby="developer-credits-title">
+      <header class="developer-credits__header">
+        <h2 id="developer-credits-title">Sie Developer</h2>
+        <form method="dialog">
+          <button type="submit" class="developer-credits__close" aria-label="Tutup kredit pengembang" autofocus>×</button>
+        </form>
+      </header>
+      <ol class="developer-credits__list">
+        <li><strong>Hilman Ainun</strong><span>Reksrim’6</span></li>
+        <li><strong>Arvin Pradana</strong><span>Polair’6</span></li>
+        <li><strong>Alvano Ghulwani</strong><span>Brimob’7</span></li>
+      </ol>
+    </dialog>
 
     <dialog id="event-maps" class="letter-dialog letter-polished" aria-labelledby="event-maps-title">
       <div class="letter-dialog-stage">
