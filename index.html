@@ -271,12 +271,20 @@
                 <p class="programme-date">Jumat, 11 Desember</p>
                 <h3>Taruna Bakti &amp; Kegiatan Keagamaan</h3>
               </div>
-              <div class="programme-session-tabs" role="tablist" aria-label="Pilih sesi 11 Desember">
-                <button type="button" role="tab" id="session-11-1" aria-controls="programme-11-1" aria-selected="true" tabindex="0">Pagi</button>
-                <button type="button" role="tab" id="session-11-2" aria-controls="programme-11-2" aria-selected="false" tabindex="-1">Malam</button>
-              </div>
+              <!-- slot:programme-spotlight:start -->
+              <article class="speaker-spotlight" aria-labelledby="day-one-speaker-title">
+                <figure class="speaker-spotlight__portrait">
+                  <img src="assets/zaenul-mustofa-hd.png" width="1254" height="1254" alt="" loading="lazy" decoding="async">
+                </figure>
+                <div class="speaker-spotlight__copy">
+                  <p class="speaker-spotlight__session">Ceramah</p>
+                  <h4 class="speaker-spotlight__name" id="day-one-speaker-title">Ust. Zaenul Mustofa</h4>
+                  <p class="speaker-spotlight__time">19.30–21.00 <small>WIB</small></p>
+                </div>
+              </article>
+              <!-- slot:programme-spotlight:end -->
               <div class="programme-details">
-                <div class="programme-session" id="programme-11-1" role="tabpanel" aria-labelledby="session-11-1" tabindex="0">
+                <div class="programme-session" id="programme-11-1" role="group" aria-labelledby="programme-11-1-title">
                   <h4 id="programme-11-1-title">Pagi · Taruna Bakti</h4>
                   <ol class="programme-agenda" role="list">
                     <li>
@@ -293,7 +301,7 @@
                     </li>
                   </ol>
                 </div>
-                <div class="programme-session" id="programme-11-2" role="tabpanel" aria-labelledby="session-11-2" tabindex="0">
+                <div class="programme-session" id="programme-11-2" role="group" aria-labelledby="programme-11-2-title">
                   <h4 id="programme-11-2-title">Malam · Kegiatan Keagamaan</h4>
                   <ol class="programme-agenda" role="list">
                     <li>
@@ -320,7 +328,7 @@
                       <span class="programme-agenda__time">19.10–19.30</span>
                       <div><h5>Santunan anak yatim</h5></div>
                     </li>
-                    <li>
+                    <li class="programme-agenda__featured">
                       <span class="programme-agenda__time">19.30–21.00</span>
                       <div><h5>Ceramah</h5><p>Resimen Bharawira</p></div>
                     </li>

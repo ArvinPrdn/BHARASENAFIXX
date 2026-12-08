@@ -140,6 +140,7 @@ function rundownPanel(content, day, fallback) {
   if (!published.length) return fallback;
   const summary = fallback.match(/<div class="programme-summary">.*?<\/div>/su)?.[0] || '';
   const matchesFeatured = {
+    '11': (item) => /^ceramah$/iu.test(item.title.trim()),
     '12': (item) => /colou?r\s*fest/iu.test(item.title) && /dj/iu.test(item.title),
     '13': (item) => /konser/iu.test(item.title) && /budi doremi/iu.test(item.title + ' ' + item.description),
   }[day];
@@ -159,7 +160,7 @@ function rundownPanel(content, day, fallback) {
     }
     group.rows.push(item);
   });
-  const hasTabs = groups.length > 1;
+  const hasTabs = day !== '11' && groups.length > 1;
   const tabs = hasTabs ? `<div class="programme-session-tabs" role="tablist" aria-label="Pilih sesi ${day} Desember">
     ${groups.map((group, index) => {
       const id = escapeHtml(group.id);
