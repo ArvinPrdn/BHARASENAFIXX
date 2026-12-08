@@ -478,6 +478,7 @@ img { max-width: 100%; }
 .bazar-schedule { width: min(1140px, 100%); margin: 32px auto 0; padding: 14px 18px; border: 1px solid var(--rule); }
 .bazar-schedule summary { padding-block: 8px; color: var(--champagne); cursor: pointer; font: 500 1.4rem var(--display); }
 .bazar-schedule p { margin: 4px 0 12px; color: var(--muted); font-size: 14px; }
+.bazar-map-trigger { min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--champagne); text-decoration: underline; text-underline-offset: 4px; }
 .bazar-schedule__days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px; }
 .bazar-schedule__days h3 { margin: 8px 0 0; font: 500 1.22rem var(--display); }
 .bazar-schedule dl { margin: 0; }
@@ -1511,7 +1512,7 @@ img { max-width: 100%; }
 }
 .event-map-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-bottom: 1px solid #8f603a77;
 }
 .event-map-tabs button {

@@ -553,6 +553,7 @@
         <details class="bazar-schedule">
           <summary>Jadwal Bazar</summary>
           <p>Lapangan Voli SMAN 2 Taruna Bhayangkara · Seluruh waktu dalam WIB</p>
+          <button class="bazar-map-trigger" type="button" aria-haspopup="dialog" aria-controls="event-maps">Lihat denah bazar</button>
           <div class="bazar-schedule__days">
             <section>
               <h3>Jumat, 11 Desember</h3>
@@ -809,16 +810,17 @@
                 <button id="event-map-tab-1" type="button" role="tab" aria-selected="true" aria-controls="event-map-day-1" data-date="2026-12-11"><strong>Jumat</strong><span>11 Des</span></button>
                 <button id="event-map-tab-2" type="button" role="tab" aria-selected="false" aria-controls="event-map-day-2" data-date="2026-12-12" tabindex="-1"><strong>Sabtu</strong><span>12 Des</span></button>
                 <button id="event-map-tab-3" type="button" role="tab" aria-selected="false" aria-controls="event-map-day-3" data-date="2026-12-13" tabindex="-1"><strong>Minggu</strong><span>13 Des</span></button>
+                <button id="event-map-tab-bazar" type="button" role="tab" aria-selected="false" aria-controls="event-map-bazar" tabindex="-1"><strong>Bazar</strong><span>11–13 Des</span></button>
               </div>
             </header>
             <div class="letter-content letter-details">
               <section id="event-map-day-1" role="tabpanel" aria-labelledby="event-map-tab-1">
-                <article class="event-map-entry" id="map-donor">
-                  <h3>Donor Darah</h3>
                 <div class="event-map-activities" role="group" aria-label="Pilih kegiatan Jumat" hidden>
                   <button type="button" aria-pressed="true" aria-controls="map-donor">Pagi · Donor Darah</button>
                   <button type="button" aria-pressed="false" aria-controls="map-talkshow">Malam · Talkshow Islam</button>
                 </div>
+                <article class="event-map-entry" id="map-donor">
+                  <h3>Donor Darah</h3>
                   <p>Ruang PBNK · Pagi</p>
                   <button class="event-map-preview" type="button" data-enlarge-map aria-label="Perbesar denah Donor Darah">
                     <img src="assets/denah-acara/day-1-donor-darah.svg" width="4500" height="3000" loading="lazy" decoding="async" alt="Denah Ruang PBNK dengan pintu masuk dan keluar, area registrasi, ruang tunggu, bilik pemeriksaan, dan lima bilik donor.">
@@ -828,8 +830,6 @@
                     <a class="letter-map-link" href="assets/denah-acara/day-1-donor-darah.svg" download aria-label="Unduh denah Donor Darah">Unduh denah</a>
                   </div>
                 </article>
-              </section>
-              <section id="event-map-day-2" role="tabpanel" aria-labelledby="event-map-tab-2" tabindex="0" hidden>
                 <article class="event-map-entry" id="map-talkshow">
                   <h3>Talkshow Islam</h3>
                   <p>Lapangan Tribrata · Malam</p>
@@ -841,6 +841,8 @@
                     <a class="letter-map-link" href="assets/denah-acara/day-1-talkshow.svg" download aria-label="Unduh denah Talkshow Islam">Unduh denah</a>
                   </div>
                 </article>
+              </section>
+              <section id="event-map-day-2" role="tabpanel" aria-labelledby="event-map-tab-2" tabindex="0" hidden>
                 <div class="event-map-activities" role="group" aria-label="Pilih kegiatan Sabtu" hidden>
                   <button type="button" aria-pressed="true" aria-controls="map-colour-festival">Pagi · Colour Festival</button>
                   <button type="button" aria-pressed="false" aria-controls="map-intimate">Malam · Intimate</button>
@@ -879,6 +881,19 @@
                   </button>
                   <div class="event-map-actions">
                     <a class="letter-map-link" href="assets/denah-acara/day-3-malam-puncak.svg" download aria-label="Unduh denah Malam Puncak">Unduh denah</a>
+                  </div>
+                </article>
+              </section>
+              <section id="event-map-bazar" role="tabpanel" aria-labelledby="event-map-tab-bazar" tabindex="0" hidden>
+                <article class="event-map-entry">
+                  <h3>Bazar</h3>
+                  <p>Lapangan Voli SMA Negeri 2 Taruna Bhayangkara Jawa Timur</p>
+                  <button class="event-map-preview" type="button" data-enlarge-map aria-label="Perbesar denah Bazar">
+                    <img src="assets/denah-acara/bazar.png" width="3000" height="1688" loading="lazy" decoding="async" alt="Denah Bazar dengan daftar dan posisi booth bernomor 1 sampai 15, jalur pengunjung, dan Patung Gadjah Mada.">
+                    <span>Perbesar denah</span>
+                  </button>
+                  <div class="event-map-actions">
+                    <a class="letter-map-link" href="assets/denah-acara/bazar.pdf" download="Denah Bharasena Bazar.pdf">Unduh denah PDF</a>
                   </div>
                 </article>
               </section>

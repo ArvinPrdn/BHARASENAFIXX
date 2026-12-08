@@ -2,6 +2,7 @@ import { rollUpLetter } from './experience.js';
 
 const mapDialog = document.querySelector('#event-maps');
 const mapTrigger = document.querySelector('.event-map-trigger');
+const bazarTrigger = document.querySelector('.bazar-map-trigger');
 const mapContent = mapDialog.querySelector('.letter-content');
 const tabList = mapDialog.querySelector('[role="tablist"]');
 const tabs = [...tabList.querySelectorAll('[role="tab"]')];
@@ -48,12 +49,18 @@ async function closeMapLetter() {
   }
 }
 
+let letterOpener = mapTrigger;
+function openMap(trigger, tab) {
+  letterOpener = trigger;
+  mapDialog.showModal();
+  selectDay(tab);
+  document.body.classList.add('busana-open');
+}
 mapTrigger.addEventListener('click', () => {
   const today = eventDate.format();
-  mapDialog.showModal();
-  selectDay(tabs.find((tab) => tab.dataset.date === today) ?? tabs[0]);
-  document.body.classList.add('busana-open');
+  openMap(mapTrigger, tabs.find((tab) => tab.dataset.date === today) ?? tabs[0]);
 });
+bazarTrigger.addEventListener('click', () => openMap(bazarTrigger, document.getElementById('event-map-tab-bazar')));
 mapDialog.querySelector('.letter-dialog-close').addEventListener('click', closeMapLetter);
 mapDialog.addEventListener('cancel', (event) => {
   event.preventDefault();
@@ -64,7 +71,7 @@ mapDialog.addEventListener('click', (event) => {
 });
 mapDialog.addEventListener('close', () => {
   document.body.classList.remove('busana-open');
-  mapTrigger.focus({ preventScroll: true });
+  letterOpener.focus({ preventScroll: true });
 });
 for (const tab of tabs) {
   tab.addEventListener('click', () => selectDay(tab));
