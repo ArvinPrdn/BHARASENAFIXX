@@ -6,7 +6,7 @@ const tracks = [
   { title: 'Mesin Waktu', file: 'mesin-waktu', artist: 'Budi Doremi' },
   { title: 'Ada Untukmu', file: 'ada-untukmu', artist: 'Budi Doremi' },
   { title: 'Melukis Senja', file: 'melukis-senja', artist: 'Budi Doremi' },
-  { title: 'Friendzone', file: 'friendzone', artist: 'Budi Doremi' },
+  { title: 'Typeku', file: null, artist: 'Audio menyusul' },
   { title: 'Cantik (cover Kahitna)', file: 'cantik', artist: 'Budi Doremi' },
 ];
 
@@ -38,7 +38,7 @@ export function initMusic() {
     </div>
     <div class="music-list-heading"><span>PILIHAN LAGU</span><span>${tracks.length} LAGU</span></div>
     <div class="music-tracks" role="group" aria-label="Lagu Budi Doremi">
-      ${tracks.map((track, index) => `<button class="music-track" type="button" data-track="${index}" aria-pressed="false" aria-label="Pilih ${track.title} — ${track.artist}">
+      ${tracks.map((track, index) => `<button class="music-track" type="button" data-track="${index}" aria-pressed="false" aria-label="${track.file ? `Pilih ${track.title} — ${track.artist}` : `${track.title} — audio menyusul`}"${track.file ? '' : ' aria-disabled="true" disabled'}>
         <span class="music-track__number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
         <span class="music-track__copy"><strong>${track.title}</strong><small>${track.artist}</small></span>
         <span class="music-track__play" aria-hidden="true"></span>
@@ -63,7 +63,7 @@ export function initMusic() {
   audio.setAttribute('aria-label', 'Pemutar lagu Budi Doremi');
   // Resolve the playlist directly. HEAD requests are unreliable on some
   // mobile/CDN combinations even when the audio file itself is available.
-  const sources = new Map(tracks.map((track, index) => [index, `assets/audio/${track.file}.mp3`]));
+  const sources = new Map(tracks.flatMap((track, index) => track.file ? [[index, `assets/audio/${track.file}.mp3`]] : []));
   let selectedIndex = -1;
 
   const icons = {
