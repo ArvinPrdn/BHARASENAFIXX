@@ -20,7 +20,16 @@
   <pattern id="stage-truss" width="14" height="23" patternUnits="userSpaceOnUse">
     <path d="M1 0v23m12 0V0M1 1h12L1 22h12" fill="none" stroke="#e3b27a" stroke-width="1.45"/>
   </pattern>
-<marker id="route-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0l6 3-6 3z" fill="#8d512e"/></marker></defs>
+  <linearGradient id="grass" x2="0" y2="1">
+    <stop stop-color="#6e8a59"/><stop offset="1" stop-color="#4b6944"/>
+  </linearGradient>
+  <pattern id="mown-grass" width="96" height="1" patternUnits="userSpaceOnUse">
+    <path d="M0 0h48v1H0z" fill="#fff" opacity=".045"/>
+  </pattern>
+  <marker id="route-arrow" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" refX="20" refY="12" orient="auto">
+    <path d="m7 4 13 8-13 8" fill="none" stroke="#fff0d3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
 <rect x="0" y="0" width="1500" height="1000" rx="0" fill="url(#paper)" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="1500" height="1000" rx="0" fill="url(#grain)" stroke="none" stroke-width="1"/>
 <rect x="26" y="26" width="1448" height="948" rx="40" fill="none" stroke="#a46c40" stroke-width="2"/>
@@ -41,11 +50,22 @@
 <rect x="112" y="224" width="1276" height="616" rx="24" fill="url(#floor)" stroke="#9c7046" stroke-width="2"/>
 <rect x="112" y="224" width="1276" height="616" rx="24" fill="url(#grain)" stroke="none" stroke-width="1"/>
 <rect x="533" y="196" width="440" height="54" rx="12" fill="#713e31" stroke="none" stroke-width="1"/><rect x="530" y="191" width="440" height="54" rx="12" fill="url(#velvet)" stroke="#d9b17a" stroke-width="2"/><rect x="535" y="196" width="430" height="44" rx="8" fill="none" stroke="#f3cc93" stroke-width="0.65"/><text x="750" y="225.26" text-anchor="middle" fill="#fff0d3" font-size="22" font-weight="700">LAPANGAN CATUR PRASETYA</text>
-<rect x="230" y="393" width="1006" height="340" rx="17" fill="#f6dfbb" stroke="#aa7b50" stroke-width="2"/>
+<rect x="230" y="393" width="1006" height="340" rx="17" fill="url(#grass)" stroke="#2d4836" stroke-width="4"/>
+<rect x="233" y="396" width="1000" height="334" rx="15" fill="url(#mown-grass)"/>
+<path d="M198 310v13q0 29 29 29h1009q54 0 54 54v320q0 54-54 54H310q-37 0-37-37" fill="none" stroke="#c6aa80" stroke-width="56" stroke-linecap="round"/>
+<path d="M198 310v13q0 29 29 29h1009q54 0 54 54v320q0 54-54 54H310q-37 0-37-37" fill="none" stroke="#675343" stroke-width="46" stroke-linecap="round"/>
+<text x="733" y="520" text-anchor="middle" fill="#fff5db" font-size="19" font-weight="700" letter-spacing="1">LAPANGAN HIJAU</text>
 <rect x="124" y="265" width="154" height="56" rx="12" fill="#713e31" stroke="none" stroke-width="1"/><rect x="121" y="260" width="154" height="56" rx="12" fill="url(#velvet)" stroke="#d9b17a" stroke-width="2"/><rect x="126" y="265" width="144" height="46" rx="8" fill="none" stroke="#f3cc93" stroke-width="0.65"/><text x="198" y="294.6" text-anchor="middle" fill="#fff0d3" font-size="20" font-weight="700">OPEN GATE</text>
-<text x="198" y="344" text-anchor="middle" fill="#572126" font-size="16" font-weight="700">JALUR MASUK</text>
-<path d="M217 353L591 353" stroke="#8d512e" stroke-width="5" fill="none" marker-end="url(#route-arrow)"/><path d="M887 353L1218 353" stroke="#8d512e" stroke-width="5" fill="none" marker-end="url(#route-arrow)"/><path d="M1290 455L1290 690" stroke="#8d512e" stroke-width="5" fill="none" marker-end="url(#route-arrow)"/>
-<path d="M1230 780L956 780" stroke="#8d512e" stroke-width="5" fill="none" marker-end="url(#route-arrow)"/><path d="M671 780L428 780" stroke="#8d512e" stroke-width="5" fill="none" marker-end="url(#route-arrow)"/><path d="M273 795L273 739" stroke="#8d512e" stroke-width="5" fill="none" marker-end="url(#route-arrow)"/>
+<text x="326" y="359" text-anchor="middle" fill="#fff0d3" font-size="17" font-weight="700">JALUR MASUK</text>
+<text x="738" y="359" text-anchor="middle" fill="#fff0d3" font-size="17" font-weight="700" letter-spacing="2">JALAN</text>
+<g stroke="#fff0d3" stroke-width="4" fill="none" stroke-linecap="round">
+  <path d="M460 352h85" marker-end="url(#route-arrow)"/>
+  <path d="M973 352h85" marker-end="url(#route-arrow)"/>
+  <path d="M1290 507v85" marker-end="url(#route-arrow)"/>
+  <path d="M1060 780h-85" marker-end="url(#route-arrow)"/>
+  <path d="M630 780h-85" marker-end="url(#route-arrow)"/>
+  <path d="M293 775q-20-9-20-37" marker-end="url(#route-arrow)"/>
+</g>
 
 <rect x="611" y="421" width="13" height="58" rx="0" fill="#5e3430" stroke="none" stroke-width="1"/><rect x="611" y="421" width="13" height="58" rx="0" fill="url(#stage-truss)" stroke="none" stroke-width="1"/>
 <rect x="847" y="421" width="13" height="58" rx="0" fill="#5e3430" stroke="none" stroke-width="1"/><rect x="847" y="421" width="13" height="58" rx="0" fill="url(#stage-truss)" stroke="none" stroke-width="1"/>
