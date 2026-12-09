@@ -909,19 +909,22 @@
         <span class="letter-bottle" aria-hidden="true"><span class="letter-bottle-cork"></span></span>
         <article class="letter-scroll">
           <div class="letter-roll letter-roll-top" aria-hidden="true"></div>
-          <div class="letter-paper">
+          <div class="letter-paper event-map-paper">
             <header class="letter-heading">
               <h2 id="parking-title">Denah parkir</h2>
               <button class="letter-dialog-close" type="button" aria-label="Tutup denah parkir" autofocus>×</button>
             </header>
             <div class="letter-content letter-details">
-              <p id="parking-guide">Ikuti jalur motor berwarna biru dan jalur mobil berwarna oranye.</p>
-              <p data-parking-status role="status" aria-live="polite"></p>
-              <div id="parking-viewport" class="parking-dialog__viewport" tabindex="0" role="region" aria-label="Denah parkir, cubit untuk memperbesar dan geser untuk melihat detail" aria-describedby="parking-gesture-hint"><img data-parking-image data-src="assets/denah-parkir.svg" width="1920" height="1080" alt="Denah parkir BHARASENA dengan jalur motor biru dan mobil oranye dari Gapura Nawasena menuju area parkir." decoding="async"></div>
-              <p id="parking-gesture-hint" class="parking-dialog__hint">Cubit dengan dua jari untuk memperbesar, lalu geser denah.</p>
-              <a class="letter-map-link letter-action" href="assets/denah-parkir.svg" target="_blank" rel="noopener noreferrer">
-                <span class="letter-action__label"><strong>Buka gambar penuh</strong></span>
-              </a>
+              <article class="event-map-entry">
+                <p id="parking-guide">Ikuti jalur motor berwarna biru dan jalur mobil berwarna oranye.</p>
+                <button class="event-map-preview" type="button" data-enlarge-map aria-label="Perbesar denah parkir">
+                  <img src="assets/denah-parkir.svg" width="1920" height="1280" loading="lazy" decoding="async" alt="Denah parkir BHARASENA dengan jalur motor biru dan mobil oranye dari Gapura Nawasena menuju area parkir.">
+                  <span>Perbesar denah</span>
+                </button>
+                <div class="event-map-actions">
+                  <a class="letter-map-link" href="assets/denah-parkir.svg" download>Unduh denah parkir</a>
+                </div>
+              </article>
               <p class="letter-signoff">Dengan hangat,<br><strong>Panitia BHARASENA</strong></p>
             </div>
           </div>

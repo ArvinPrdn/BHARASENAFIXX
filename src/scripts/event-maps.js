@@ -132,12 +132,12 @@ function setZoom(requestedScale, x = viewport.clientWidth / 2, y = viewport.clie
   zoomOut.disabled = scale <= 1;
 }
 
-for (const button of mapContent.querySelectorAll('[data-enlarge-map]')) {
+for (const button of document.querySelectorAll('[data-enlarge-map]')) {
   button.addEventListener('click', () => {
     const entry = button.closest('.event-map-entry');
     const image = entry.querySelector('img');
     opener = button;
-    viewerTitle.textContent = entry.querySelector('h3').textContent;
+    viewerTitle.textContent = (entry.querySelector('h3') || entry.closest('dialog').querySelector('h2')).textContent;
     viewerImage.alt = image.alt;
     viewerImage.src = image.src;
     viewerImage.width = Number(image.getAttribute('width'));
