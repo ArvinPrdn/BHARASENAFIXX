@@ -6,6 +6,13 @@
   <radialGradient id="floor" cx=".46" cy=".35" r=".76"><stop stop-color="#fff7e6"/><stop offset=".82" stop-color="#f2dbb7"/><stop offset="1" stop-color="#d5ac79"/></radialGradient>
   <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#a47242"/><stop offset=".46" stop-color="#f7d598"/><stop offset="1" stop-color="#8b5534"/></linearGradient>
   <pattern id="grain" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M3 4h1m4 5h1" stroke="#8c643d" stroke-width=".55" opacity=".24"/></pattern>
+  <linearGradient id="stage-light" x2="0" y2="1">
+    <stop stop-color="#ffe9b5" stop-opacity=".78"/>
+    <stop offset="1" stop-color="#ffe9b5" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="stage-wall" cy=".78" r=".8">
+    <stop stop-color="#8b4248"/><stop offset="1" stop-color="#361821"/>
+  </radialGradient>
 </defs>
 <rect x="0" y="0" width="1500" height="1000" rx="0" fill="url(#paper)" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="1500" height="1000" rx="0" fill="url(#grain)" stroke="none" stroke-width="1"/>
@@ -36,19 +43,23 @@
   <rect x="132" y="364" width="177" height="319" rx="14" fill="#703220" stroke="none" stroke-width="1"/>
   <rect x="129" y="357" width="177" height="319" rx="14" fill="url(#velvet)" stroke="#d0a569" stroke-width="2"/>
   <rect x="135" y="363" width="165" height="307" rx="10" fill="none" stroke="#ecc892" stroke-width="0.7"/>
-  <g aria-hidden="true">
-    <path d="M158 418h119v13H158zM158 431l12-13 12 13 12-13 12 13 12-13 12 13 12-13 12 13 12-13 11 13" fill="none" stroke="#d8ae75" stroke-width="1.5" opacity=".75"/>
-    <path d="M174 437l-18 50h49l-22-50zm39 0l-16 50h40l-15-50zm39 0l-21 50h48l-18-50z" fill="#ffe3aa" opacity=".17"/>
-    <path d="M174 437h9m30 0h9m30 0h9" stroke="#ffe4b0" stroke-width="4" stroke-linecap="round"/>
-    <g fill="#32151b" stroke="#d8ae75" stroke-width="1.3">
-      <rect x="155" y="567" width="29" height="49" rx="4"/>
-      <rect x="251" y="567" width="29" height="49" rx="4"/>
-      <circle cx="169.5" cy="582" r="5"/><circle cx="169.5" cy="600" r="8"/>
-      <circle cx="265.5" cy="582" r="5"/><circle cx="265.5" cy="600" r="8"/>
+  <g id="concert-stage-illustration" aria-hidden="true">
+    <rect x="151" y="408" width="133" height="146" rx="10" fill="url(#stage-wall)" stroke="#d0a569" stroke-width="1.5"/>
+    <path d="M158 421h119" stroke="#daaf76" stroke-width="2"/>
+    <path d="M180 429h5l14 93h-41zm35 0h5l17 93h-39zm35 0h5l22 93h-41z" fill="url(#stage-light)"/>
+    <path d="M179 427h7m28 0h7m28 0h7" stroke="#ffe7b3" stroke-width="4" stroke-linecap="round"/>
+    <path d="M163 530h109l14 21H149z" fill="#9a5952" stroke="#dfb27c" stroke-width="1.5"/>
+    <rect x="149" y="551" width="137" height="9" rx="2" fill="#46222a" stroke="#dfb27c" stroke-width="1.5"/>
+    <g fill="#29171d" stroke="#e2bb85" stroke-width="1.25">
+      <rect x="158" y="497" width="20" height="39" rx="3"/>
+      <rect x="257" y="497" width="20" height="39" rx="3"/>
+      <circle cx="168" cy="507" r="3"/><circle cx="168" cy="523" r="5.5"/>
+      <circle cx="267" cy="507" r="3"/><circle cx="267" cy="523" r="5.5"/>
     </g>
-    <path d="M158 635h119m-108 8h97" fill="none" stroke="#d8ae75" stroke-width="1.5" opacity=".65"/>
+    <path d="M217.5 489v42m-9 0h18m-9-42 7-4" fill="none" stroke="#f4d099" stroke-width="2" stroke-linecap="round"/>
   </g>
-  <text x="217.5" y="511.37" text-anchor="middle" font-size="19" fill="#fff2d8" font-weight="700" letter-spacing="2">PANGGUNG</text><text x="217.5" y="534.17" text-anchor="middle" font-size="19" fill="#fff2d8" font-weight="700" letter-spacing="2">KONSER</text>
+  <text x="217.5" y="608" text-anchor="middle" font-size="19" fill="#fff2d8" font-weight="700" letter-spacing="1.5">PANGGUNG</text>
+  <text x="217.5" y="634" text-anchor="middle" font-size="19" fill="#fff2d8" font-weight="700" letter-spacing="1.5">KONSER</text>
 
   <rect x="417" y="347" width="590" height="128" rx="14" fill="#703220" stroke="none" stroke-width="1"/>
   <rect x="414" y="340" width="590" height="128" rx="14" fill="url(#velvet)" stroke="#d0a569" stroke-width="2"/>
