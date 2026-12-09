@@ -848,16 +848,16 @@ img { max-width: 100%; }
 }
 .envelope { position: relative; min-height: 318px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg,#291719,#1a1012 55%,#30171c); border: 1px solid rgba(217,195,160,.5); box-shadow: 0 15px 30px rgba(0,0,0,.17); clip-path: polygon(0 0,100% 0,100% 97%,96% 100%,0 100%); }
 .envelope::before { content: ''; position: absolute; inset: 0; background: linear-gradient(145deg,transparent 44%,rgba(233,212,154,.08) 45%,transparent 46%),linear-gradient(215deg,transparent 44%,rgba(233,212,154,.08) 45%,transparent 46%); pointer-events: none; }
-.envelope-top { display: flex; justify-content: space-between; color: var(--champagne); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+.envelope-top { display: flex; justify-content: space-between; color: #f0dbb8; font-size: 13px; font-weight: 700; letter-spacing: .07em; }
 .envelope-fold { width: 15px; height: 15px; border-top: 1px solid var(--champagne); border-right: 1px solid var(--champagne); transform: rotate(45deg); }
-.envelope-body h3 { font: 500 28px/1.13 var(--display); margin: 0 0 10px; }
+.envelope-body h3 { color: #fff4e7; font: 600 28px/1.18 var(--display); margin: 0 0 10px; }
 .envelope-body p { color: #eee0d2; font-size: 16px; line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
-.envelope-bottom { display: flex; align-items: center; justify-content: space-between; color: var(--champagne); font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+.envelope-bottom { display: flex; align-items: center; justify-content: space-between; color: #f0dbb8; font-size: 13px; font-weight: 700; letter-spacing: .05em; }
 .event-map-trigger {
   appearance: none;
   padding: 0;
   border: 0;
-  color: var(--champagne);
+  color: inherit;
   background: none;
   font-weight: 700;
   text-decoration: underline;
@@ -1797,9 +1797,18 @@ button.prom-guide__schedule-link { padding: 0; border: 0; background: none; colo
   line-height: 1.6;
 }
 :is(#parking-dialog, #event-maps) .event-map-entry p { color: #43281d; font-size: 16px; }
-.busana-guidelines dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; border-color: #70452166; }
-.busana-guidelines dt { color: #592e23; font-size: 15px; }
-.busana-guidelines dd, .busana-guidelines dd strong { color: #43281d; }
+:is(#busana-dialog, #info-letter-dialog) .letter-action__label strong { color: #3c2118; font-size: 16px; font-weight: 700; }
+:is(#busana-dialog, #info-letter-dialog) .letter-action__label small { color: #4d2b20; font-size: 14px; }
+:is(#busana-dialog, #info-letter-dialog, #parking-dialog, #event-maps) .letter-signoff { color: #4d2b20; }
+:is(#busana-dialog, #info-letter-dialog, #parking-dialog, #event-maps) .letter-signoff strong { font-size: 13px; }
+:is(#parking-dialog, #event-maps) :is(.event-map-preview span, .event-map-actions .letter-map-link),
+#event-maps .event-map-activities button { color: #3c2118; font-size: 15px; font-weight: 700; }
+#event-maps .event-map-tabs button { color: #43281d; line-height: 1.35; }
+#event-maps .event-map-tabs button span { font-size: 13px; font-weight: 600; }
+#event-map-viewer .event-map-zoom button { font-size: 15px; }
+.busana-guidelines dl > div, #info-letter-dialog .letter-details dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; border-color: #70452166; }
+.busana-guidelines dt, #info-letter-dialog .letter-details dt { color: #592e23; font-size: 15px; }
+.busana-guidelines dd, .busana-guidelines dd strong, #info-letter-dialog .letter-details dd { color: #43281d; }
 .busana-guidelines dd p + p { margin-top: 10px; }
 
 /* Personal invitation: printed cream card and patterned burgundy envelope. */
