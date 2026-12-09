@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="2000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Denah Bazar</title><desc id="desc">Denah 15 booth Bazar BHARASENA. Booth 1 sampai 14 berada di sisi kanan jalan, dan booth 15 di kiri dekat Patung Gadjah Mada. Daftar booth ada di sisi kiri gambar.</desc>
+<defs>
+  <linearGradient id="paper" x2="1" y2="1" gradientTransform="rotate(31)"><stop stop-color="#dfb989"/><stop offset=".48" stop-color="#fff1d4"/><stop offset="1" stop-color="#e9c598"/></linearGradient>
+  <linearGradient id="velvet" x2="0" y2="1"><stop stop-color="#85404a"/><stop offset=".55" stop-color="#62242e"/><stop offset="1" stop-color="#421820"/></linearGradient>
+  <radialGradient id="floor" cx=".46" cy=".35" r=".76"><stop stop-color="#fff7e6"/><stop offset=".82" stop-color="#f2dbb7"/><stop offset="1" stop-color="#d5ac79"/></radialGradient>
+  <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#a47242"/><stop offset=".46" stop-color="#f7d598"/><stop offset="1" stop-color="#8b5534"/></linearGradient>
+  <pattern id="grain" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M3 4h1m4 5h1" stroke="#8c643d" stroke-width=".55" opacity=".24"/></pattern>
+  <linearGradient id="stage-light" x2="0" y2="1">
+    <stop stop-color="#ffe9b5" stop-opacity=".78"/>
+    <stop offset="1" stop-color="#ffe9b5" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="stage-wall" cx=".7" cy=".8" r=".9">
+    <stop stop-color="#79313a"/><stop offset="1" stop-color="#43161f"/>
+  </radialGradient>
+  <radialGradient id="floor-light">
+    <stop stop-color="#fff8dc" stop-opacity=".96"/>
+    <stop offset="1" stop-color="#fff5ce" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="stage-truss" width="14" height="23" patternUnits="userSpaceOnUse">
+    <path d="M1 0v23m12 0V0M1 1h12L1 22h12" fill="none" stroke="#e3b27a" stroke-width="1.45"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1500" height="1000" rx="0" fill="url(#paper)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1500" height="1000" rx="0" fill="url(#grain)" stroke="none" stroke-width="1"/>
+<rect x="26" y="26" width="1448" height="948" rx="40" fill="none" stroke="#a46c40" stroke-width="2"/>
+<rect x="38" y="38" width="1424" height="924" rx="34" fill="none" stroke="#bd9563" stroke-width="1"/>
+<path d="M0 0H255Q211 40 139 48Q46 54 0 168Z" fill="url(#velvet)"/>
+<path d="M0 66Q49 16 140 20Q195 22 227 0M0 122Q47 49 123 46Q190 44 218 17" fill="none" stroke="#d9ac69" stroke-width="2" opacity=".8"/><g transform="translate(1500 0) scale(-1 1)"><path d="M0 0H255Q211 40 139 48Q46 54 0 168Z" fill="url(#velvet)"/>
+<path d="M0 66Q49 16 140 20Q195 22 227 0M0 122Q47 49 123 46Q190 44 218 17" fill="none" stroke="#d9ac69" stroke-width="2" opacity=".8"/></g>
+<g transform="translate(1500 1000) rotate(180)"><path d="M0 0H255Q211 40 139 48Q46 54 0 168Z" fill="url(#velvet)"/>
+<path d="M0 66Q49 16 140 20Q195 22 227 0M0 122Q47 49 123 46Q190 44 218 17" fill="none" stroke="#d9ac69" stroke-width="2" opacity=".8"/></g><g transform="translate(0 1000) scale(1 -1)"><path d="M0 0H255Q211 40 139 48Q46 54 0 168Z" fill="url(#velvet)"/>
+<path d="M0 66Q49 16 140 20Q195 22 227 0M0 122Q47 49 123 46Q190 44 218 17" fill="none" stroke="#d9ac69" stroke-width="2" opacity=".8"/></g>
+<text x="750" y="105" text-anchor="middle" font-size="56" fill="#561e28" font-family="Georgia, serif" font-weight="700">Denah Bazar</text>
+<line x1="350" y1="148" x2="522" y2="148" stroke="#9a724a" stroke-width="2"/><line x1="978" y1="148" x2="1150" y2="148" stroke="#9a724a" stroke-width="2"/>
+<text x="750" y="155" text-anchor="middle" font-size="24" fill="#6a3232" font-weight="700" letter-spacing="2">11–13 DESEMBER 2026</text>
+
+<g id="booth-list">
+  <rect x="91" y="234" width="335" height="641" rx="20" fill="#a2774b" stroke="none" stroke-width="1"/>
+  <rect x="87" y="228" width="335" height="641" rx="20" fill="url(#floor)" stroke="#aa7b50" stroke-width="2"/>
+  <rect x="108" y="246" width="293" height="53" rx="12" fill="url(#velvet)" stroke="#d6ac73" stroke-width="2"/>
+  <text x="254" y="280" font-size="24" fill="#fff0d5" text-anchor="middle" font-weight="700" letter-spacing="1.5">DAFTAR BOOTH</text>
+  <rect x="106" y="313" width="306" height="34" rx="5" fill="#ddb88325" stroke="none" stroke-width="1"/>
+  <rect x="116" y="318" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="337" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">1</text>
+  <text x="159" y="337" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Mie Jebew</text>
+
+  <rect x="116" y="353" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="372" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">2</text>
+  <text x="159" y="372" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Kedai Omaan</text>
+  <rect x="106" y="383" width="306" height="34" rx="5" fill="#ddb88325" stroke="none" stroke-width="1"/>
+  <rect x="116" y="388" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="407" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">3</text>
+  <text x="159" y="407" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Cilok Kriwil</text>
+
+  <rect x="116" y="423" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="442" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">4</text>
+  <text x="159" y="442" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Alacafe</text>
+  <rect x="106" y="453" width="306" height="34" rx="5" fill="#ddb88325" stroke="none" stroke-width="1"/>
+  <rect x="116" y="458" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="477" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">5</text>
+  <text x="159" y="477" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Mimomi</text>
+
+  <rect x="116" y="493" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="512" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">6</text>
+  <text x="159" y="512" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Krepes Java</text>
+  <rect x="106" y="523" width="306" height="34" rx="5" fill="#ddb88325" stroke="none" stroke-width="1"/>
+  <rect x="116" y="528" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="547" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">7</text>
+  <text x="159" y="547" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Mamacan Go kuah</text>
+
+  <rect x="116" y="563" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="582" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">8</text>
+  <text x="159" y="582" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Dimsum Indri</text>
+  <rect x="106" y="593" width="306" height="34" rx="5" fill="#ddb88325" stroke="none" stroke-width="1"/>
+  <rect x="116" y="598" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="617" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">9</text>
+  <text x="159" y="617" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Potachick</text>
+
+  <rect x="116" y="633" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="652" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">10</text>
+  <text x="159" y="652" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Rujak Asinan</text>
+  <rect x="106" y="663" width="306" height="34" rx="5" fill="#ddb88325" stroke="none" stroke-width="1"/>
+  <rect x="116" y="668" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="687" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">11</text>
+  <text x="159" y="687" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Sorae</text>
+
+  <rect x="116" y="703" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="722" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">12</text>
+  <text x="159" y="722" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Mixue Hotways</text>
+  <rect x="106" y="733" width="306" height="34" rx="5" fill="#ddb88325" stroke="none" stroke-width="1"/>
+  <rect x="116" y="738" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="757" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">13</text>
+  <text x="159" y="757" font-size="20" fill="#58252a" text-anchor="start" font-weight="400">—</text>
+
+  <rect x="116" y="773" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="792" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">14</text>
+  <text x="159" y="792" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Florist</text>
+  <rect x="106" y="803" width="306" height="34" rx="5" fill="#ddb88325" stroke="none" stroke-width="1"/>
+  <rect x="116" y="808" width="32" height="25" rx="5" fill="url(#velvet)" stroke="none" stroke-width="1"/><text x="132" y="827" font-size="16" fill="#fff0d5" text-anchor="middle" font-weight="700">15</text>
+  <text x="159" y="827" font-size="20" fill="#58252a" text-anchor="start" font-weight="600">Photobooth SoreAja.id</text>
+</g>
+<g id="bazar-layout">
+  <rect x="457" y="240" width="961" height="627" rx="27" fill="#814e33" stroke="none" stroke-width="1"/>
+  <rect x="452" y="233" width="961" height="627" rx="27" fill="url(#gold)" stroke="#82543a" stroke-width="2"/>
+  <rect x="463" y="244" width="939" height="605" rx="20" fill="url(#floor)" stroke="#a87b4f" stroke-width="1.5"/>
+  <rect x="463" y="244" width="939" height="605" rx="20" fill="url(#grain)" stroke="none" stroke-width="1"/>
+  <rect x="758" y="211" width="350" height="52" rx="12" fill="url(#velvet)" stroke="#d6ac73" stroke-width="2"/>
+  <text x="933" y="244" font-size="23" fill="#fff0d5" text-anchor="middle" font-weight="700" letter-spacing="1.5">LAPANGAN VOLI</text>
+  <path d="M505 821h858V652m0-165V317h-313m-138 0H505v151m0 92v93m0 67v101m412-504v379h168m145 0h133" fill="none" stroke="#815737" stroke-width="3"/>
+  <path d="M505 468v92m0 93v67m407-403h138m313 170v165" fill="none" stroke="#815737" stroke-width="3" stroke-dasharray="10 7"/>
+  <path d="M506 743h856v54H506zM759 350h109v393H759z" fill="#695546" stroke="#9e7350" stroke-width="2"/>
+  <path d="M524 770h818M813 365v383" fill="none" stroke="#e7c99a" stroke-width="3" stroke-dasharray="21 18"/>
+  <path d="M935 465h411v26H935zM935 575h411v26H935zM1156 382h30v298h-30z" fill="#d9b689" fill-opacity=".54"/>
+  <text x="1030" y="484" font-size="15" fill="#58252a" text-anchor="middle" font-weight="700">JALAN</text><text x="1272" y="484" font-size="15" fill="#58252a" text-anchor="middle" font-weight="700">JALAN</text>
+  <text x="1030" y="594" font-size="15" fill="#58252a" text-anchor="middle" font-weight="700">JALAN</text><text x="1272" y="594" font-size="15" fill="#58252a" text-anchor="middle" font-weight="700">JALAN</text>
+  <g transform="rotate(-90 1171 538)"><text x="1171" y="543" font-size="15" fill="#58252a" text-anchor="middle" font-weight="700">JALAN</text></g>
+  <g transform="translate(952 409)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">1</text>
+  </g>
+  <g transform="translate(1032 409)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">2</text>
+  </g>
+  <g transform="translate(1110 409)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">3</text>
+  </g>
+  <g transform="translate(1232 409)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">4</text>
+  </g>
+  <g transform="translate(1312 409)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">5</text>
+  </g>
+  <g transform="translate(952 519)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">6</text>
+  </g>
+  <g transform="translate(1032 519)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">7</text>
+  </g>
+  <g transform="translate(1110 519)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">8</text>
+  </g>
+  <g transform="translate(1232 519)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">9</text>
+  </g>
+  <g transform="translate(1312 519)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">10</text>
+  </g>
+  <g transform="translate(952 629)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">11</text>
+  </g>
+  <g transform="translate(1032 629)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">12</text>
+  </g>
+  <g transform="translate(1232 629)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">13</text>
+  </g>
+  <g transform="translate(1312 629)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">14</text>
+  </g>
+  <g transform="translate(594 416)">
+    <path d="M-25 0h50v27h-50z" fill="#eac38e" stroke="#a0774b" stroke-width="1.5"/>
+    <path d="M-30 1 0-24 30 1v13h-60z" fill="url(#velvet)" stroke="#bd9057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-25 14v13m50-13v13" stroke="#895837" stroke-width="3"/>
+    <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">15</text>
+  </g>
+  <g id="gadjah-mada-statue" aria-hidden="true">
+    <ellipse cx="600" cy="622" rx="63" ry="17" fill="#76452d" opacity=".13"/>
+    <path d="M593 516q-7-7-5-17 2-12 11-13 6 0 9 8l5 8-5 2v6l-6 4 1 9-13-1z" fill="url(#velvet)" stroke="#71402e" stroke-width="1.5"/>
+    <path d="M589 498q-1-14 10-15 8-1 10 11l-3 2-3-5-3 4-5-3-4 6z" fill="#7c4931"/>
+    <path d="M590 520q-13-1-17 9l-9 26 5 17 7-3-3-14 9-17-1 21-11 63h15l12-38 5 38h15l-5-48-5-35 19-16 13-30-8-4-16 27-13 5z" fill="url(#velvet)" stroke="#71402e" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="m631 491 4-19 9-17 3 1-6 19-3 19z" fill="#71402e"/>
+    <path d="M583 547q11 9 26 2m-25 11q10 8 25 4m-22 9-7 25m19-24 8 28" fill="none" stroke="#d5a475" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M565 620h67l8 8h-83z" fill="#b98757" stroke="#865436" stroke-width="1.5"/>
+    <rect x="557" y="628" width="83" height="8" rx="2" fill="#85543c"/>
+  </g>
+  <text x="600" y="660" font-size="17" fill="#58252a" text-anchor="middle" font-weight="700">Patung Gadjah Mada</text>
+</g>
+</svg>
