@@ -52,7 +52,7 @@
     <text x="959" y="629" text-anchor="middle" font-size="43" fill="#fff2d8" font-weight="700">TRIBRATA</text>
   <g fill="none" stroke-width="7" stroke-dasharray="18 12" stroke-linejoin="round">
     <path d="M469 732V481H677V438" stroke="#086e9c"/>
-    <path d="M437 732V193H1380V433H1452M1380 433H1332V748H1396V770" stroke="#ad4a13"/>
+    <path d="M437 732V166H1380V433H1452M1380 433H1332V748H1396V770" stroke="#ad4a13"/>
   </g>
   <g fill="none" stroke-width="7">
     <g stroke="#086e9c" marker-end="url(#motor-arrow)">
@@ -63,8 +63,8 @@
     <g stroke="#ad4a13" marker-end="url(#car-arrow)">
       <path d="M437 575V555"/>
       <path d="M437 315V295"/>
-      <path d="M720 193H745"/>
-      <path d="M1090 193H1115"/>
+      <path d="M720 166H745"/>
+      <path d="M1090 166H1115"/>
       <path d="M1380 320V343"/>
       <path d="M1430 433H1452"/>
       <path d="M1332 555V577"/>
