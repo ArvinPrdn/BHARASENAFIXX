@@ -54,7 +54,7 @@ export function seed(db = openDb()) {
     maps_url: 'https://maps.app.goo.gl/XGUJMNvkwBCmNSDWA?g_st=ac',
     contact: '+62 821-5185-9028 (Humas)',
     instagram: '@asonetothelight_',
-    dress_code: '11 Des pagi: polo resimen; malam: busana muslim bernuansa putih (sementara). 12 Des pagi: atasan putih polos; malam: seragam PDSUS berjas. 13 Des: baju Prom Night dan semi PDL.',
+    dress_code: '11 Des pagi: polo resimen; malam: busana muslim bernuansa putih. 12 Des pagi: atasan putih polos; malam: seragam PDSUS berjas. 13 Des: baju Prom Night dan semi PDL.',
     admission: 'Hadir untuk seluruh anggota SMAN 2 Taruna Bhayangkara dan tamu tertentu yang diundang. Parkir dan konsumsi tersedia.',
     event_start_at: '2026-12-11T06:00:00+07:00', event_end_at: '2026-12-13T22:15:00+07:00', location_final: '1',
   };
