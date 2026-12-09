@@ -1791,12 +1791,16 @@ button.prom-guide__schedule-link { padding: 0; border: 0; background: none; colo
 
 .event-map-paper { height: min(754px, calc(92dvh - 66px)); }
 
-:is(#busana-dialog, #info-letter-dialog, #parking-dialog, #event-maps) .letter-details {
-  color: #43281d;
-  font-size: 16px;
-  line-height: 1.6;
+:is(#busana-dialog, #info-letter-dialog, #parking-dialog, #event-maps) .letter-paper {
+  background-color: #f2dbad;
 }
-:is(#parking-dialog, #event-maps) .event-map-entry p { color: #43281d; font-size: 16px; }
+:is(#busana-dialog, #info-letter-dialog, #parking-dialog, #event-maps) .letter-details {
+  color: #352019;
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+:is(#parking-dialog, #event-maps) .event-map-entry p { color: #352019; font-size: 17px; }
 :is(#busana-dialog, #info-letter-dialog) .letter-action__label strong { color: #3c2118; font-size: 16px; font-weight: 700; }
 :is(#busana-dialog, #info-letter-dialog) .letter-action__label small { color: #4d2b20; font-size: 14px; }
 :is(#busana-dialog, #info-letter-dialog, #parking-dialog, #event-maps) .letter-signoff { color: #4d2b20; }
@@ -1807,8 +1811,8 @@ button.prom-guide__schedule-link { padding: 0; border: 0; background: none; colo
 #event-maps .event-map-tabs button span { font-size: 13px; font-weight: 600; }
 #event-map-viewer .event-map-zoom button { font-size: 15px; }
 .busana-guidelines dl > div, #info-letter-dialog .letter-details dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; border-color: #70452166; }
-.busana-guidelines dt, #info-letter-dialog .letter-details dt { color: #592e23; font-size: 15px; }
-.busana-guidelines dd, .busana-guidelines dd strong, #info-letter-dialog .letter-details dd { color: #43281d; }
+.busana-guidelines dt, #info-letter-dialog .letter-details dt { color: #50271e; font-size: 16px; }
+.busana-guidelines dd, .busana-guidelines dd strong, #info-letter-dialog .letter-details dd { color: #352019; }
 .busana-guidelines dd p + p { margin-top: 10px; }
 
 /* Personal invitation: printed cream card and patterned burgundy envelope. */
