@@ -10,9 +10,16 @@
     <stop stop-color="#ffe9b5" stop-opacity=".78"/>
     <stop offset="1" stop-color="#ffe9b5" stop-opacity="0"/>
   </linearGradient>
-  <radialGradient id="stage-wall" cy=".78" r=".8">
-    <stop stop-color="#8b4248"/><stop offset="1" stop-color="#361821"/>
+  <radialGradient id="stage-wall" cx=".7" cy=".8" r=".9">
+    <stop stop-color="#79313a"/><stop offset="1" stop-color="#43161f"/>
   </radialGradient>
+  <radialGradient id="floor-light">
+    <stop stop-color="#fff8dc" stop-opacity=".96"/>
+    <stop offset="1" stop-color="#fff5ce" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="stage-truss" width="14" height="23" patternUnits="userSpaceOnUse">
+    <path d="M1 0v23m12 0V0M1 1h12L1 22h12" fill="none" stroke="#e3b27a" stroke-width="1.45"/>
+  </pattern>
 </defs>
 <rect x="0" y="0" width="1500" height="1000" rx="0" fill="url(#paper)" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="1500" height="1000" rx="0" fill="url(#grain)" stroke="none" stroke-width="1"/>
@@ -33,6 +40,13 @@
 <rect x="100" y="212" width="1300" height="625" rx="34" fill="url(#gold)" stroke="#7c4b34" stroke-width="2"/>
 <rect x="112" y="224" width="1276" height="601" rx="24" fill="url(#floor)" stroke="#9c7046" stroke-width="2"/>
 <rect x="112" y="224" width="1276" height="601" rx="24" fill="url(#grain)" stroke="none" stroke-width="1"/>
+<g id="ballroom-floor-lighting" aria-hidden="true">
+  <path d="M158 246h1184M158 804h1184" stroke="#a67149" stroke-width="2"/>
+  <path d="M172 253h17l89 161H126zm226 0h17l83 137H365zm681 0h17l42 137H993zm237 0h17l39 161h-145z" fill="url(#stage-light)"/>
+  <path d="M169 250h24m201 0h25m656 0h25m212 0h25" stroke="#9d6943" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="280" cy="749" rx="148" ry="70" fill="url(#floor-light)"/>
+  <ellipse cx="1233" cy="749" rx="145" ry="70" fill="url(#floor-light)"/>
+</g>
 
 
   <rect x="599" y="198" width="308" height="54" rx="14" fill="#703220" stroke="none" stroke-width="1"/>
@@ -40,26 +54,19 @@
   <rect x="602" y="197" width="296" height="42" rx="10" fill="none" stroke="#ecc892" stroke-width="0.7"/>
   <text x="750" y="224.27" text-anchor="middle" font-size="19" fill="#fff2d8" font-weight="700" letter-spacing="2">LAPANGAN TRIBRATA</text>
 
-  <rect x="132" y="364" width="177" height="319" rx="14" fill="#703220" stroke="none" stroke-width="1"/>
-  <rect x="129" y="357" width="177" height="319" rx="14" fill="url(#velvet)" stroke="#d0a569" stroke-width="2"/>
-  <rect x="135" y="363" width="165" height="307" rx="10" fill="none" stroke="#ecc892" stroke-width="0.7"/>
-  <g id="concert-stage-illustration" aria-hidden="true">
-    <rect x="151" y="408" width="133" height="146" rx="10" fill="url(#stage-wall)" stroke="#d0a569" stroke-width="1.5"/>
-    <path d="M158 421h119" stroke="#daaf76" stroke-width="2"/>
-    <path d="M180 429h5l14 93h-41zm35 0h5l17 93h-39zm35 0h5l22 93h-41z" fill="url(#stage-light)"/>
-    <path d="M179 427h7m28 0h7m28 0h7" stroke="#ffe7b3" stroke-width="4" stroke-linecap="round"/>
-    <path d="M163 530h109l14 21H149z" fill="#9a5952" stroke="#dfb27c" stroke-width="1.5"/>
-    <rect x="149" y="551" width="137" height="9" rx="2" fill="#46222a" stroke="#dfb27c" stroke-width="1.5"/>
-    <g fill="#29171d" stroke="#e2bb85" stroke-width="1.25">
-      <rect x="158" y="497" width="20" height="39" rx="3"/>
-      <rect x="257" y="497" width="20" height="39" rx="3"/>
-      <circle cx="168" cy="507" r="3"/><circle cx="168" cy="523" r="5.5"/>
-      <circle cx="267" cy="507" r="3"/><circle cx="267" cy="523" r="5.5"/>
+  <g id="concert-stage-illustration">
+    <rect x="132" y="407" width="17" height="222" rx="2" fill="#5f3530"/>
+    <rect x="132" y="407" width="17" height="222" fill="url(#stage-truss)"/>
+    <rect x="288" y="386" width="17" height="264" rx="2" fill="#5f3530"/>
+    <rect x="288" y="386" width="17" height="264" fill="url(#stage-truss)"/>
+    <rect x="151" y="365" width="141" height="317" rx="14" fill="#703220"/>
+    <rect x="145" y="357" width="142" height="319" rx="14" fill="url(#stage-wall)" stroke="#d0a569" stroke-width="2"/>
+    <rect x="151" y="363" width="130" height="307" rx="10" fill="none" stroke="#ecc892" stroke-width="0.7"/>
+    <g transform="rotate(-90 216 516)" fill="#fff2d8" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="2">
+      <text x="216" y="510">PANGGUNG</text>
+      <text x="216" y="540">KONSER</text>
     </g>
-    <path d="M217.5 489v42m-9 0h18m-9-42 7-4" fill="none" stroke="#f4d099" stroke-width="2" stroke-linecap="round"/>
   </g>
-  <text x="217.5" y="608" text-anchor="middle" font-size="19" fill="#fff2d8" font-weight="700" letter-spacing="1.5">PANGGUNG</text>
-  <text x="217.5" y="634" text-anchor="middle" font-size="19" fill="#fff2d8" font-weight="700" letter-spacing="1.5">KONSER</text>
 
   <rect x="417" y="347" width="590" height="128" rx="14" fill="#703220" stroke="none" stroke-width="1"/>
   <rect x="414" y="340" width="590" height="128" rx="14" fill="url(#velvet)" stroke="#d0a569" stroke-width="2"/>
