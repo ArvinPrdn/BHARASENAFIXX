@@ -52,7 +52,7 @@
     <text x="959" y="629" text-anchor="middle" font-size="43" fill="#fff2d8" font-weight="700">TRIBRATA</text>
   <g fill="none" stroke-width="7" stroke-dasharray="18 12" stroke-linejoin="round">
     <path d="M469 732V481H677V438" stroke="#086e9c"/>
-    <path d="M437 732V193H1380V433H1452M1380 433H1332V748H1396V770M1332 672H1452" stroke="#ad4a13"/>
+    <path d="M437 732V193H1380V433H1452M1380 433H1332V748H1396V770" stroke="#ad4a13"/>
   </g>
   <g fill="none" stroke-width="7">
     <g stroke="#086e9c" marker-end="url(#motor-arrow)">
@@ -68,7 +68,7 @@
       <path d="M1380 320V343"/>
       <path d="M1430 433H1452"/>
       <path d="M1332 555V577"/>
-      <path d="M1430 672H1452"/>
+      <path id="vip-parking-arrow" d="M1332 548H1359"/>
       <path d="M1396 754V774"/>
     </g>
   </g>
@@ -76,7 +76,7 @@
     <rect x="579" y="400" width="196" height="38" rx="8" fill="#086e9c" stroke="#d4a876" stroke-width="1.5"/><text x="677" y="425" text-anchor="middle" font-size="19" fill="#fff2d8" font-weight="700">PARKIR MOTOR</text>
     <rect x="407" y="744" width="216" height="38" rx="8" fill="url(#velvet)" stroke="#d4a876" stroke-width="1.5"/><text x="515" y="769" text-anchor="middle" font-size="19" fill="#fff2d8" font-weight="700">GAPURA NAWASENA</text>
     <rect x="1355" y="384" width="145" height="38" rx="8" fill="#ad4a13" stroke="#d4a876" stroke-width="1.5"/><text x="1427.5" y="409" text-anchor="middle" font-size="17" fill="#fff2d8" font-weight="700">PARKIR VVIP</text>
-    <rect x="1351" y="529" width="138" height="38" rx="8" fill="#ad4a13" stroke="#d4a876" stroke-width="1.5"/><text x="1420" y="554" text-anchor="middle" font-size="17" fill="#fff2d8" font-weight="700">PARKIR VIP</text>
+    <rect x="1367" y="529" width="122" height="38" rx="8" fill="#ad4a13" stroke="#d4a876" stroke-width="1.5"/><text x="1428" y="554" text-anchor="middle" font-size="17" fill="#fff2d8" font-weight="700">PARKIR VIP</text>
     <rect x="1350" y="681" width="148" height="38" rx="8" fill="#755443" stroke="#d4a876" stroke-width="1.5"/><text x="1424" y="706" text-anchor="middle" font-size="15" fill="#fff2d8" font-weight="700">LAPANGAN PANAH</text>
     <rect x="1358" y="777" width="143" height="38" rx="8" fill="url(#velvet)" stroke="#d4a876" stroke-width="1.5"/><text x="1429.5" y="802" text-anchor="middle" font-size="17" fill="#fff2d8" font-weight="700">PINTU TIMUR</text>
   </g>
