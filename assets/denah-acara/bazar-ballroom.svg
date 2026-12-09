@@ -192,14 +192,11 @@
     <text x="0" y="11" font-size="21" fill="#fff0d5" text-anchor="middle" font-weight="700">15</text>
   </g>
   <g id="gadjah-mada-statue" aria-hidden="true">
-    <ellipse cx="600" cy="622" rx="63" ry="17" fill="#76452d" opacity=".13"/>
-    <path d="M593 516q-7-7-5-17 2-12 11-13 6 0 9 8l5 8-5 2v6l-6 4 1 9-13-1z" fill="url(#velvet)" stroke="#71402e" stroke-width="1.5"/>
-    <path d="M589 498q-1-14 10-15 8-1 10 11l-3 2-3-5-3 4-5-3-4 6z" fill="#7c4931"/>
-    <path d="M590 520q-13-1-17 9l-9 26 5 17 7-3-3-14 9-17-1 21-11 63h15l12-38 5 38h15l-5-48-5-35 19-16 13-30-8-4-16 27-13 5z" fill="url(#velvet)" stroke="#71402e" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="m631 491 4-19 9-17 3 1-6 19-3 19z" fill="#71402e"/>
-    <path d="M583 547q11 9 26 2m-25 11q10 8 25 4m-22 9-7 25m19-24 8 28" fill="none" stroke="#d5a475" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M565 620h67l8 8h-83z" fill="#b98757" stroke="#865436" stroke-width="1.5"/>
-    <rect x="557" y="628" width="83" height="8" rx="2" fill="#85543c"/>
+    <ellipse cx="600" cy="628" rx="38" ry="7" fill="#76452d" opacity=".14"/>
+    <g transform="translate(553 454) scale(.51)" fill="#3c201d">
+      <path d="M91 7L117 42q11 3 10 14l-2 8 3 26-4 28q2 13-3 30l-4 16 5 20q5 15 5 32v15l5 10q-2 4-7 5l6 71q1 6-4 8h-8q-4-1-4-6l-10-64-11 59 1 25q0 4-5 4H55q-4 0-1-5l10-17 10-6 7-63q-8 0-15-7l4-15 2-46 4-20q-11-10-15-26-5-12 1-25l4-10q2-4 13-5l9-4-2-11q-3-10 4-15l5-3q0-7 5-6 4 2 4 8 6 4 6 11l2 9 4-6-1-20q-5-9-2-17z"/>
+      <path d="m77 130-6 6 7 18z" fill="#f8e8cb"/>
+    </g>
   </g>
   <text x="600" y="660" font-size="17" fill="#58252a" text-anchor="middle" font-weight="700">Patung Gadjah Mada</text>
 </g>
