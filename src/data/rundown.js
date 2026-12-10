@@ -21,7 +21,7 @@ export const programme = [
           },
           {
             "time": "06.15–selesai",
-            "title": "Khatam Al-Qur'an",
+            "title": "Khotmil Al-Qur'an",
             "description": "Seluruh anggota tahfiz TB 6, 7, dan 8",
             "start": "06:15",
             "end": null
