@@ -142,7 +142,7 @@ export const programme = [
           },
           {
             "time": "07.20–07.50",
-            "title": "Pembagian hadiah undian",
+            "title": "Doorprize",
             "description": "Pembawa acara",
             "start": "07:20",
             "end": "07:50"
@@ -178,14 +178,14 @@ export const programme = [
           {
             "time": "19.00–19.15",
             "title": "Prosesi masuk tamu undangan",
-            "description": "Katga bersiap dengan belira dan terompet. Pembawa acara memandu prosesi.",
+            "description": "Katga bersiap dengan balyra dan terompet. Pembawa acara memandu prosesi.",
             "start": "19:00",
             "end": "19:15"
           },
           {
             "time": "19.15–19.30",
             "title": "Prosesi masuk taruna dan taruni",
-            "description": "Katga bersiap dengan belira dan terompet. Pembawa acara memandu prosesi.",
+            "description": "Katga bersiap dengan balyra dan terompet. Pembawa acara memandu prosesi.",
             "start": "19:15",
             "end": "19:30"
           },
