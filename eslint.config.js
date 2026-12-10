@@ -9,6 +9,7 @@ export default tseslint.config(
       'dist/**',
       'public/**',
       '.vercel/**',
+      '.local-backup/**',
       'coverage/**',
       '_qa/**',
       'data/**',

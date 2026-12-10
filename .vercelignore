@@ -1,6 +1,7 @@
 .git
 .github
 .vercel
+.local-backup
 node_modules
 dist
 public

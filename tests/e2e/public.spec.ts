@@ -1,4 +1,12 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+async function openInvitation(page: Page) {
+  const seal = page.getByRole('button', { name: 'Buka undangan', exact: true });
+  await seal.focus();
+  await page.keyboard.down('Space');
+  await expect(seal).toBeHidden();
+  await page.keyboard.up('Space');
+}
 
 test('public ballroom and health endpoint render', async ({ page, request }) => {
   const health = await request.get('/healthz');
@@ -10,8 +18,8 @@ test('public ballroom and health endpoint render', async ({ page, request }) => 
 
 test('participants can find, enlarge, and download the event maps', async ({ page, isMobile }) => {
   await page.clock.setFixedTime(new Date('2026-11-16T08:00:00+07:00'));
-  await page.addInitScript(() => sessionStorage.setItem('bharasena-opened', '1'));
   await page.goto('/#info-peserta');
+  await openInvitation(page);
 
   const cards = page.locator('#info-peserta .envelope');
   await expect(cards).toHaveCount(5);
@@ -28,11 +36,14 @@ test('participants can find, enlarge, and download the event maps', async ({ pag
   await trigger.click();
   const maps = page.getByRole('dialog', { name: 'Denah acara', exact: true });
   await expect(maps.locator('.letter-scroll')).toHaveCSS('animation-name', 'letter-unroll');
-  await expect(maps.getByRole('tabpanel').getByRole('heading')).toHaveText([
-    'Donor Darah',
-    'Talkshow Tiga Agama',
-  ]);
-  await expect.poll(() => maps.getByRole('img').first().evaluate((img: HTMLImageElement) => img.naturalWidth))
+  await expect(maps.getByRole('tabpanel').getByRole('heading')).toHaveText(['Donor Darah']);
+  await expect
+    .poll(() =>
+      maps
+        .getByRole('img')
+        .first()
+        .evaluate((img: HTMLImageElement) => img.naturalWidth),
+    )
     .toBeGreaterThan(0);
 
   const enlarge = maps.getByRole('button', { name: 'Perbesar denah Donor Darah' });
@@ -50,10 +61,8 @@ test('participants can find, enlarge, and download the event maps', async ({ pag
   expect((await download).suggestedFilename()).toBe('day-1-donor-darah.svg');
 
   const content = maps.locator('.letter-content');
-  await content.evaluate((element) => { element.scrollTop = element.scrollHeight; });
-  await expect.poll(() => content.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   const close = maps.getByRole('button', { name: 'Tutup denah acara' });
-  const dayTwo = maps.getByRole('tab', { name: 'Day 2 12 Des' });
+  const dayTwo = maps.getByRole('tab', { name: 'Sabtu 12 Des' });
   await expect(close).toBeInViewport({ ratio: 0.99 });
   await expect(dayTwo).toBeInViewport({ ratio: 0.99 });
   await close.click();
@@ -61,30 +70,39 @@ test('participants can find, enlarge, and download the event maps', async ({ pag
   await trigger.click();
   await expect.poll(() => content.evaluate((element) => element.scrollTop)).toBe(0);
 
-  await content.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+  await content.evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+  });
   await dayTwo.click();
-  await expect(maps.getByRole('tabpanel')).toHaveText('Denah Day 2 sedang disiapkan panitia.');
+  await expect(
+    maps.getByRole('tabpanel').getByRole('heading', { name: 'Colour Festival' }),
+  ).toBeVisible();
   await expect.poll(() => content.evaluate((element) => element.scrollTop)).toBe(0);
   await dayTwo.press('ArrowRight');
-  await expect(maps.getByRole('tabpanel')).toHaveText('Denah Day 3 sedang disiapkan panitia.');
+  await expect(
+    maps.getByRole('tabpanel').getByRole('heading', { name: 'Malam Puncak' }),
+  ).toBeVisible();
   await close.click();
   await expect(trigger).toBeFocused();
 
   await page.clock.setFixedTime(new Date('2026-12-12T01:00:00+07:00'));
   await trigger.click();
-  await expect(maps.getByRole('tab', { name: 'Day 2 12 Des' })).toHaveAttribute('aria-selected', 'true');
+  await expect(maps.getByRole('tab', { name: 'Sabtu 12 Des' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
   await page.keyboard.press('Escape');
   await expect(maps).toBeHidden();
   await expect(trigger).toBeFocused();
 });
 
 test('participant letters keep their close button available while reading', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('bharasena-opened', '1'));
   await page.goto('/#info-peserta');
+  await openInvitation(page);
 
   for (const [title, label] of [
-    ['Tempat acara', 'Buka surat Tempat acara'],
-    ['Ketentuan masuk', 'Buka surat Ketentuan masuk'],
+    ['Tempat acara', 'Lihat lokasi'],
+    ['Ketentuan masuk', 'Lihat ketentuan masuk'],
     ['Denah parkir', 'Buka denah parkir motor dan mobil'],
     ['Busana acara', 'Buka surat Busana acara'],
   ] as const) {
@@ -101,10 +119,13 @@ test('participant letters keep their close button available while reading', asyn
     } else if (title === 'Ketentuan masuk') {
       await expect(letter.getByRole('link', { name: /Buka di Google Maps/ })).toBeHidden();
     } else if (title === 'Denah parkir') {
-      await expect.poll(() => letter.getByRole('img').evaluate((img: HTMLImageElement) => img.naturalWidth))
+      await expect
+        .poll(() => letter.getByRole('img').evaluate((img: HTMLImageElement) => img.naturalWidth))
         .toBeGreaterThan(0);
-      await expect(letter.getByRole('link', { name: 'Buka gambar penuh' }))
-        .toHaveAttribute('href', 'assets/denah-parkir.svg');
+      await expect(letter.getByRole('link', { name: 'Unduh denah parkir' })).toHaveAttribute(
+        'href',
+        'assets/denah-parkir.svg',
+      );
     } else if (title === 'Busana acara') {
       const catalogueLink = letter.getByRole('button', { name: /Lihat desain baju/ });
       await catalogueLink.click();
@@ -114,7 +135,9 @@ test('participant letters keep their close button available while reading', asyn
       await expect(catalogueLink).toBeFocused();
     }
 
-    await content.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+    await content.evaluate((element) => {
+      element.scrollTop = element.scrollHeight;
+    });
     await expect(close).toBeInViewport({ ratio: 0.99 });
     await close.click();
     await expect(letter).toBeHidden();

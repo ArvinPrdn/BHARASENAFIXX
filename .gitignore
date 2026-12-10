@@ -17,6 +17,7 @@ data/*.db
 data/*.db-*
 data/uploads/
 data/backups/
+/.local-backup/
 
 # QA artefacts and generated screenshots
 _qa/

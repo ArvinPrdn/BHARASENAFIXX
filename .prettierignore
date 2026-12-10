@@ -1,5 +1,7 @@
 node_modules/
 dist/
+public/
+.local-backup/
 coverage/
 _qa/
 data/
